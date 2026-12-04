@@ -60,6 +60,10 @@ ul{padding-right:22px;margin:6px 0}
 .back{background:none;border:0;color:var(--p);font:inherit;font-weight:700;padding:6px 0;cursor:pointer;min-height:44px}
 @media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[dir=ltr] .ch .v,html[dir=ltr] .ch a.v{text-align:left}
+html[dir=ltr] ul{padding-right:0;padding-left:22px}
+html[dir=ltr] .stage input{margin:0 6px 0 0}
+#cl a{margin-inline-end:8px;display:inline-block}
 </style>
 </head>
 <body>
@@ -67,13 +71,15 @@ ul{padding-right:22px;margin:6px 0}
   <div class="wrap">
     <div class="brand"><span class="logo">D</span><span>Datrix</span></div>
     <h1>شكواك</h1>
-    <p class="sub">اعرف تشتكي لمين، وانسخ شكوى جاهزة من كلامك</p>
-    <ul class="chips"><li>مجاني</li><li>بياناتك على موبايلك</li><li>كل رقم معاه مصدره</li></ul>
+    <p class="sub" id="h-sub">اعرف تشتكي لمين، وانسخ شكوى جاهزة من كلامك</p>
+    <ul class="chips" id="h-chips"></ul>
   </div>
 </header>
 <main class="wrap">
   <section class="card" id="s-country">
-    <label for="country"><b>الدولة</b></label>
+    <label for="lang"><b id="l-lang">اللغة</b></label>
+    <select id="lang"></select>
+    <label for="country"><b id="l-country">الدولة</b></label>
     <select id="country"></select>
     <p class="muted" id="country-note"></p>
   </section>
@@ -83,13 +89,63 @@ ul{padding-right:22px;margin:6px 0}
   <section id="s-form" class="card" hidden></section>
   <section id="s-result" hidden></section>
 </main>
-<footer class="wrap foot">
-  <p>شكواك من <b>Datrix</b>. موقع مستقل، مش تابع لأي جهة حكومية أو شركة.</p>
-  <p>كل البيانات اللي بتكتبها بتفضل على موبايلك ومبتتبعتش لأي مكان.</p>
-  <p>أرقام وروابط الجهات اتراجعت من مواقع رسمية بتاريخ <span id="checked"></span>، وبجانب كل واحدة رابط مصدرها. الأرقام ممكن تتغير، فلو لقيت رقم غلط <a href="https://github.com/datrix-web/shakwa/issues" rel="noopener">بلّغنا من هنا</a>.</p>
-  <p>ده مش استشارة قانونية.</p>
-  <p>صفحات الدول: <a href="eg.html">مصر</a> <a href="sa.html">السعودية</a> <a href="ae.html">الإمارات</a> <a href="kw.html">الكويت</a> <a href="qa.html">قطر</a> <a href="bh.html">البحرين</a> <a href="om.html">عُمان</a> <a href="gb.html">بريطانيا</a> <a href="us.html">أمريكا</a> <a href="fr.html">فرنسا</a> <a href="de.html">ألمانيا</a> <a href="es.html">إسبانيا</a> <a href="it.html">إيطاليا</a> <a href="jo.html">الأردن</a> <a href="ma.html">المغرب</a> <a href="tr.html">تركيا</a> <a href="in.html">الهند</a> <a href="ca.html">كندا</a> <a href="au.html">أستراليا</a></p>
+<footer class='wrap foot'><div id='foot'></div>
+  <p id='cl'><span id='cl-l'></span> <a href="eg.html" data-cc="EG">مصر</a> <a href="sa.html" data-cc="SA">السعودية</a> <a href="ae.html" data-cc="AE">الإمارات</a> <a href="kw.html" data-cc="KW">الكويت</a> <a href="qa.html" data-cc="QA">قطر</a> <a href="bh.html" data-cc="BH">البحرين</a> <a href="om.html" data-cc="OM">عُمان</a> <a href="gb.html" data-cc="GB">بريطانيا</a> <a href="us.html" data-cc="US">أمريكا</a> <a href="fr.html" data-cc="FR">فرنسا</a> <a href="de.html" data-cc="DE">ألمانيا</a> <a href="es.html" data-cc="ES">إسبانيا</a> <a href="it.html" data-cc="IT">إيطاليا</a> <a href="jo.html" data-cc="JO">الأردن</a> <a href="ma.html" data-cc="MA">المغرب</a> <a href="tr.html" data-cc="TR">تركيا</a> <a href="in.html" data-cc="IN">الهند</a> <a href="ca.html" data-cc="CA">كندا</a> <a href="au.html" data-cc="AU">أستراليا</a></p>
 </footer>
+<script>// UI strings. Each language is written natively, not machine-generated at runtime.
+window.LANGS={ar:"العربية",en:"English",fr:"Français",de:"Deutsch",es:"Español",it:"Italiano",tr:"Türkçe"};
+window.T={
+ar:{title:"شكواك - تعرف تشتكي لمين وتكتب الشكوى",sub:"اعرف تشتكي لمين، وانسخ شكوى جاهزة من كلامك",chips:["مجاني","بياناتك على موبايلك","كل رقم معاه مصدره"],country:"الدولة",lang:"اللغة",
+covered:"مغطّاة",notcov:"لسه مش مغطّاة",ncH:"{x} لسه مش مغطّاة",ncP1:"مش هنعرض أرقام أو جهات لبلد لسه ما اتأكدناش من جهاتها الرسمية. رقم غلط أسوأ من مفيش رقم.",ncP2:"بنضيف الدول واحدة واحدة، وكل رقم بيتراجع من موقع رسمي قبل ما ينزل.",
+problemQ:"مشكلتك في إيه؟",back:"← رجوع",first:"الأول:",then:"بعدين:",whereNow:"إنت دلوقتي فين؟",st1:"لسه هشتكي أول مرة",st2:"اشتكيت ومحدش حل",yourName:"اسمك (اختياري)",yourPhone:"رقم موبايلك للتواصل (اختياري)",what:"حصل إيه بالظبط؟",whatPH:"اكتب بالتفصيل: إيه المشكلة، وإزاي بدأت، وإيه اللي حاولت تعمله",pdate:"تاريخ المشكلة",pdatePH:"مثال: ١٠ نوفمبر ٢٠٢٦",amount:"المبلغ المتأثر بـ{cur} (لو فيه)",want:"عايز إيه بالظبط؟ (لازم تختار)",choose:"اختار...",cdate:"تاريخ شكواك الأولى",cdatePH:"مثال: ١ ديسمبر ٢٠٢٦",cref:"رقم الشكوى اللي خدته",prepare:"جهّز الشكوى",ready:"شكوتك جاهزة",review:"راجع الكلام وعدّل لو عايز، وبعدين انسخها.",copy:"نسخ الشكوى",copied:"اتنسخت ✓",wa:"بعتها على واتساب",submitTo:"قدّم الشكوى لـ{x}",submitFirst:"قدّمها لـ{x}",warnBack:"لو الجهة مردتش أو مفيش حل، ارجع هنا واختار \"اشتكيت ومحدش حل\" وهنجهزلك شكوى للجهة الأعلى: {x}.",prep:"جهّز معاك",alertWant:"اختار الأول عايز إيه بالظبط من الشكوى",
+infoWarn:"كتابة الشكوى بلغة البلد لسه مش متاحة هنا. استخدم الروابط الرسمية تحت، وفيها نماذج التقديم.",enWarn:"الجهات في {x} بتتعامل بالإنجليزي. الخطاب هيتولد بالإنجليزي، فاكتب خانة \"حصل إيه\" وباقي التفاصيل بالإنجليزي كمان.",arNote:"",
+ok:"متأكد منه",unsure:"لسه مش متأكد",src:"المصدر",
+f1:"شكواك من <b>Datrix</b>. موقع مستقل، مش تابع لأي جهة حكومية أو شركة.",f2:"كل البيانات اللي بتكتبها بتفضل على موبايلك ومبتتبعتش لأي مكان.",f3:"أرقام وروابط الجهات اتراجعت من مواقع رسمية بتاريخ <span id='checked'></span>، وبجانب كل واحدة رابط مصدرها. الأرقام ممكن تتغير، فلو لقيت رقم غلط <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>بلّغنا من هنا</a>.",f4:"ده مش استشارة قانونية.",pages:"صفحات الدول:",
+wants:["رد المبلغ","إصلاح المشكلة","استبدال أو استرجاع","تعويض","تصحيح الفاتورة أو البيانات","تحقيق ومحاسبة المسؤول"]},
+en:{title:"Shakwa - know where to complain and write the complaint",sub:"Find who to complain to and copy a ready complaint built from your own words",chips:["Free","Your details stay on your phone","Every number has its source"],country:"Country",lang:"Language",
+covered:"Covered",notcov:"Not covered yet",ncH:"{x}: not covered yet",ncP1:"We don't show numbers or authorities for a country whose official bodies we haven't verified yet. A wrong number is worse than no number.",ncP2:"We add countries one by one, and every number is checked against an official site before it goes live.",
+problemQ:"What is your problem?",back:"← Back",first:"First:",then:"Then:",whereNow:"Where are you now?",st1:"I'm about to complain for the first time",st2:"I complained and nobody fixed it",yourName:"Your name (optional)",yourPhone:"Your phone for contact (optional)",what:"What exactly happened?",whatPH:"Write the details: what the problem is, how it started, what you tried",pdate:"Date of the problem",pdatePH:"e.g. 10 November 2026",amount:"Amount involved in {cur} (if any)",want:"What do you want exactly? (required)",choose:"Choose...",cdate:"Date of your first complaint",cdatePH:"e.g. 1 December 2026",cref:"Complaint reference you received",prepare:"Prepare the complaint",ready:"Your complaint is ready",review:"Review the text, edit it if you like, then copy it.",copy:"Copy complaint",copied:"Copied ✓",wa:"Send on WhatsApp",submitTo:"File it with {x}",submitFirst:"Send it to {x}",warnBack:"If they don't reply or there is no fix, come back, choose \"I complained and nobody fixed it\" and we'll prepare a complaint for the next authority: {x}.",prep:"Get ready",alertWant:"First choose what you want from the complaint",
+infoWarn:"Writing the complaint in this country's language is not available here yet. Use the official links below, they have the filing forms.",enWarn:"Authorities in {x} work in English. The letter will be generated in English, so write \"What happened\" and the other details in English too.",arNote:"Details for this country are shown in Arabic for now. The complaint letter will also be written in Arabic.",
+ok:"Verified",unsure:"Not sure yet",src:"Source",
+f1:"Shakwa by <b>Datrix</b>. An independent site, not affiliated with any government body or company.",f2:"Everything you type stays on your phone and is not sent anywhere.",f3:"Authority numbers and links were checked against official sites on <span id='checked'></span>, and each one has a link to its source. Numbers can change, so if you find a wrong one <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>tell us here</a>.",f4:"This is not legal advice.",pages:"Country pages (Arabic):",
+wants:["A refund","The problem fixed","A replacement or a return","Compensation","My bill or details corrected","An investigation into what happened"]},
+fr:{title:"Shakwa - savoir à qui se plaindre et rédiger la plainte",sub:"Trouvez l'organisme à contacter et copiez une plainte prête, écrite à partir de vos mots",chips:["Gratuit","Vos données restent sur votre téléphone","Chaque numéro a sa source"],country:"Pays",lang:"Langue",
+covered:"Couverts",notcov:"Pas encore couverts",ncH:"{x} : pas encore couvert",ncP1:"Nous n'affichons ni numéros ni organismes pour un pays dont nous n'avons pas encore vérifié les organismes officiels. Un faux numéro est pire que pas de numéro.",ncP2:"Nous ajoutons les pays un par un, et chaque numéro est vérifié sur un site officiel avant d'être publié.",
+problemQ:"Quel est votre problème ?",back:"← Retour",first:"D'abord :",then:"Ensuite :",whereNow:"Où en êtes-vous ?",st1:"Je vais me plaindre pour la première fois",st2:"Je me suis plaint et rien n'a été résolu",yourName:"Votre nom (facultatif)",yourPhone:"Votre téléphone (facultatif)",what:"Que s'est-il passé exactement ?",whatPH:"Donnez les détails : le problème, comment il a commencé, ce que vous avez essayé",pdate:"Date du problème",pdatePH:"p. ex. 10 novembre 2026",amount:"Montant concerné en {cur} (le cas échéant)",want:"Que voulez-vous exactement ? (obligatoire)",choose:"Choisir...",cdate:"Date de votre première plainte",cdatePH:"p. ex. 1 décembre 2026",cref:"Numéro de plainte reçu",prepare:"Préparer la plainte",ready:"Votre plainte est prête",review:"Relisez le texte, modifiez-le si besoin, puis copiez-le.",copy:"Copier la plainte",copied:"Copié ✓",wa:"Envoyer sur WhatsApp",submitTo:"Déposer la plainte auprès de {x}",submitFirst:"L'envoyer à {x}",warnBack:"S'ils ne répondent pas ou si rien n'est résolu, revenez ici, choisissez « Je me suis plaint et rien n'a été résolu » et nous préparerons une plainte pour l'organisme suivant : {x}.",prep:"À préparer",alertWant:"Choisissez d'abord ce que vous voulez obtenir",
+infoWarn:"La rédaction de la plainte dans la langue du pays n'est pas encore disponible ici. Utilisez les liens officiels ci-dessous : ils contiennent les formulaires.",enWarn:"",arNote:"Les détails de ce pays sont affichés en arabe pour le moment. La lettre de plainte sera aussi rédigée en arabe.",
+ok:"Vérifié",unsure:"Pas encore sûr",src:"Source",
+f1:"Shakwa par <b>Datrix</b>. Site indépendant, sans lien avec un organisme public ou une entreprise.",f2:"Tout ce que vous saisissez reste sur votre téléphone et n'est envoyé nulle part.",f3:"Les numéros et liens des organismes ont été vérifiés sur des sites officiels le <span id='checked'></span>, et chacun a un lien vers sa source. Les numéros peuvent changer : si vous en trouvez un faux, <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>signalez-le ici</a>.",f4:"Ceci n'est pas un conseil juridique.",pages:"Pages par pays (en arabe) :",
+wants:["Un remboursement","Que le problème soit réparé","Un remplacement ou un retour","Une indemnisation","La correction de ma facture ou de mes données","Une enquête sur ce qui s'est passé"]},
+de:{title:"Shakwa - wissen, wo man sich beschwert, und die Beschwerde schreiben",sub:"Finden Sie die richtige Stelle und kopieren Sie eine fertige Beschwerde aus Ihren eigenen Angaben",chips:["Kostenlos","Ihre Daten bleiben auf Ihrem Handy","Jede Nummer hat ihre Quelle"],country:"Land",lang:"Sprache",
+covered:"Abgedeckt",notcov:"Noch nicht abgedeckt",ncH:"{x}: noch nicht abgedeckt",ncP1:"Für Länder, deren offizielle Stellen wir noch nicht geprüft haben, zeigen wir keine Nummern oder Behörden. Eine falsche Nummer ist schlimmer als keine.",ncP2:"Wir fügen Länder nach und nach hinzu, und jede Nummer wird vor der Veröffentlichung auf einer offiziellen Seite geprüft.",
+problemQ:"Worum geht es bei Ihrem Problem?",back:"← Zurück",first:"Zuerst:",then:"Danach:",whereNow:"Wo stehen Sie gerade?",st1:"Ich beschwere mich zum ersten Mal",st2:"Ich habe mich beschwert, aber nichts wurde gelöst",yourName:"Ihr Name (optional)",yourPhone:"Ihre Telefonnummer (optional)",what:"Was ist genau passiert?",whatPH:"Beschreiben Sie: das Problem, wie es anfing, was Sie versucht haben",pdate:"Datum des Problems",pdatePH:"z. B. 10. November 2026",amount:"Betroffener Betrag in {cur} (falls vorhanden)",want:"Was möchten Sie genau? (Pflichtfeld)",choose:"Auswählen...",cdate:"Datum Ihrer ersten Beschwerde",cdatePH:"z. B. 1. Dezember 2026",cref:"Erhaltene Beschwerdenummer",prepare:"Beschwerde erstellen",ready:"Ihre Beschwerde ist fertig",review:"Lesen Sie den Text, ändern Sie ihn bei Bedarf und kopieren Sie ihn dann.",copy:"Beschwerde kopieren",copied:"Kopiert ✓",wa:"Per WhatsApp senden",submitTo:"Beschwerde einreichen bei {x}",submitFirst:"Senden an {x}",warnBack:"Wenn keine Antwort kommt oder nichts gelöst wird, kommen Sie zurück, wählen Sie „Ich habe mich beschwert, aber nichts wurde gelöst“ und wir bereiten eine Beschwerde für die nächste Stelle vor: {x}.",prep:"Bereithalten",alertWant:"Wählen Sie zuerst, was Sie mit der Beschwerde erreichen möchten",
+infoWarn:"Eine Beschwerde in der Landessprache zu verfassen ist hier noch nicht möglich. Nutzen Sie die offiziellen Links unten, dort finden Sie die Formulare.",enWarn:"",arNote:"Die Angaben zu diesem Land werden vorerst auf Arabisch angezeigt. Das Beschwerdeschreiben wird ebenfalls auf Arabisch verfasst.",
+ok:"Geprüft",unsure:"Noch nicht sicher",src:"Quelle",
+f1:"Shakwa von <b>Datrix</b>. Eine unabhängige Seite, nicht mit einer Behörde oder einem Unternehmen verbunden.",f2:"Alles, was Sie eingeben, bleibt auf Ihrem Handy und wird nirgendwohin gesendet.",f3:"Nummern und Links der Stellen wurden am <span id='checked'></span> auf offiziellen Seiten geprüft, jeweils mit Link zur Quelle. Nummern können sich ändern. Wenn Sie eine falsche finden, <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>melden Sie sie hier</a>.",f4:"Das ist keine Rechtsberatung.",pages:"Länderseiten (auf Arabisch):",
+wants:["Eine Rückerstattung","Dass das Problem behoben wird","Einen Ersatz oder eine Rückgabe","Eine Entschädigung","Korrektur meiner Rechnung oder Daten","Eine Untersuchung des Vorfalls"]},
+es:{title:"Shakwa - saber ante quién reclamar y redactar la queja",sub:"Descubra a quién dirigirse y copie una queja lista, hecha con sus propias palabras",chips:["Gratis","Sus datos se quedan en su teléfono","Cada número tiene su fuente"],country:"País",lang:"Idioma",
+covered:"Cubiertos",notcov:"Aún no cubiertos",ncH:"{x}: aún no cubierto",ncP1:"No mostramos números ni organismos de un país cuyas entidades oficiales aún no hemos verificado. Un número equivocado es peor que ninguno.",ncP2:"Añadimos los países uno a uno, y cada número se comprueba en un sitio oficial antes de publicarse.",
+problemQ:"¿Cuál es su problema?",back:"← Volver",first:"Primero:",then:"Después:",whereNow:"¿En qué punto está?",st1:"Voy a reclamar por primera vez",st2:"Ya reclamé y nadie lo resolvió",yourName:"Su nombre (opcional)",yourPhone:"Su teléfono de contacto (opcional)",what:"¿Qué ocurrió exactamente?",whatPH:"Escriba los detalles: cuál es el problema, cómo empezó y qué intentó",pdate:"Fecha del problema",pdatePH:"p. ej. 10 de noviembre de 2026",amount:"Importe afectado en {cur} (si lo hay)",want:"¿Qué quiere exactamente? (obligatorio)",choose:"Elegir...",cdate:"Fecha de su primera reclamación",cdatePH:"p. ej. 1 de diciembre de 2026",cref:"Número de reclamación recibido",prepare:"Preparar la queja",ready:"Su queja está lista",review:"Revise el texto, edítelo si quiere y luego cópielo.",copy:"Copiar la queja",copied:"Copiado ✓",wa:"Enviar por WhatsApp",submitTo:"Presentarla ante {x}",submitFirst:"Envíela a {x}",warnBack:"Si no responden o no hay solución, vuelva aquí, elija «Ya reclamé y nadie lo resolvió» y le prepararemos una queja para el siguiente organismo: {x}.",prep:"Tenga preparado",alertWant:"Primero elija qué quiere conseguir con la queja",
+infoWarn:"Redactar la queja en el idioma del país aún no está disponible aquí. Use los enlaces oficiales de abajo, que incluyen los formularios.",enWarn:"",arNote:"Los detalles de este país se muestran en árabe por ahora. La carta de queja también se redactará en árabe.",
+ok:"Verificado",unsure:"Aún sin confirmar",src:"Fuente",
+f1:"Shakwa de <b>Datrix</b>. Sitio independiente, sin relación con ningún organismo público ni empresa.",f2:"Todo lo que escribe se queda en su teléfono y no se envía a ningún sitio.",f3:"Los números y enlaces de los organismos se comprobaron en sitios oficiales el <span id='checked'></span>, y cada uno lleva el enlace a su fuente. Los números pueden cambiar: si encuentra uno incorrecto, <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>avísenos aquí</a>.",f4:"Esto no es asesoramiento jurídico.",pages:"Páginas por país (en árabe):",
+wants:["Un reembolso","Que se solucione el problema","Una sustitución o una devolución","Una indemnización","Que se corrija mi factura o mis datos","Una investigación de lo ocurrido"]},
+it:{title:"Shakwa - sapere a chi rivolgersi e scrivere il reclamo",sub:"Scopri a chi rivolgerti e copia un reclamo già pronto, scritto con le tue parole",chips:["Gratis","I tuoi dati restano sul tuo telefono","Ogni numero ha la sua fonte"],country:"Paese",lang:"Lingua",
+covered:"Coperti",notcov:"Non ancora coperti",ncH:"{x}: non ancora coperto",ncP1:"Non mostriamo numeri o enti di un paese di cui non abbiamo ancora verificato gli organismi ufficiali. Un numero sbagliato è peggio di nessun numero.",ncP2:"Aggiungiamo i paesi uno alla volta, e ogni numero viene controllato su un sito ufficiale prima della pubblicazione.",
+problemQ:"Qual è il tuo problema?",back:"← Indietro",first:"Prima:",then:"Poi:",whereNow:"A che punto sei?",st1:"Sto per reclamare per la prima volta",st2:"Ho già reclamato e nessuno ha risolto",yourName:"Il tuo nome (facoltativo)",yourPhone:"Il tuo telefono (facoltativo)",what:"Cosa è successo esattamente?",whatPH:"Scrivi i dettagli: qual è il problema, come è iniziato, cosa hai provato",pdate:"Data del problema",pdatePH:"es. 10 novembre 2026",amount:"Importo coinvolto in {cur} (se c'è)",want:"Cosa vuoi esattamente? (obbligatorio)",choose:"Scegli...",cdate:"Data del tuo primo reclamo",cdatePH:"es. 1 dicembre 2026",cref:"Numero di reclamo ricevuto",prepare:"Prepara il reclamo",ready:"Il tuo reclamo è pronto",review:"Rileggi il testo, modificalo se vuoi, poi copialo.",copy:"Copia il reclamo",copied:"Copiato ✓",wa:"Invia su WhatsApp",submitTo:"Presentalo a {x}",submitFirst:"Invialo a {x}",warnBack:"Se non rispondono o non c'è soluzione, torna qui, scegli «Ho già reclamato e nessuno ha risolto» e preparerai un reclamo per l'ente successivo: {x}.",prep:"Tieni pronto",alertWant:"Scegli prima cosa vuoi ottenere con il reclamo",
+infoWarn:"Scrivere il reclamo nella lingua del paese non è ancora disponibile qui. Usa i link ufficiali qui sotto, che contengono i moduli.",enWarn:"",arNote:"I dettagli di questo paese sono mostrati in arabo per ora. Anche la lettera di reclamo sarà scritta in arabo.",
+ok:"Verificato",unsure:"Non ancora sicuro",src:"Fonte",
+f1:"Shakwa di <b>Datrix</b>. Sito indipendente, non collegato a enti pubblici o aziende.",f2:"Tutto ciò che scrivi resta sul tuo telefono e non viene inviato da nessuna parte.",f3:"Numeri e link degli enti sono stati controllati su siti ufficiali il <span id='checked'></span>, e ognuno ha il link alla sua fonte. I numeri possono cambiare: se ne trovi uno sbagliato, <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>segnalalo qui</a>.",f4:"Questo non è un parere legale.",pages:"Pagine per paese (in arabo):",
+wants:["Un rimborso","Che il problema venga risolto","Una sostituzione o un reso","Un risarcimento","La correzione della mia fattura o dei miei dati","Un'indagine su quanto è successo"]},
+tr:{title:"Shakwa - nereye şikayet edeceğinizi öğrenin ve şikayeti yazın",sub:"Kime şikayet edeceğinizi bulun, kendi sözlerinizle hazırlanmış şikayeti kopyalayın",chips:["Ücretsiz","Verileriniz telefonunuzda kalır","Her numaranın kaynağı var"],country:"Ülke",lang:"Dil",
+covered:"Kapsananlar",notcov:"Henüz kapsanmayanlar",ncH:"{x}: henüz kapsanmıyor",ncP1:"Resmi kurumlarını henüz doğrulamadığımız ülkeler için numara veya kurum göstermiyoruz. Yanlış numara, numara olmamasından kötüdür.",ncP2:"Ülkeleri tek tek ekliyoruz ve her numara yayınlanmadan önce resmi bir siteden kontrol ediliyor.",
+problemQ:"Sorununuz nedir?",back:"← Geri",first:"Önce:",then:"Sonra:",whereNow:"Şu an neredesiniz?",st1:"İlk kez şikayet edeceğim",st2:"Şikayet ettim ama çözülmedi",yourName:"Adınız (isteğe bağlı)",yourPhone:"İletişim telefonunuz (isteğe bağlı)",what:"Tam olarak ne oldu?",whatPH:"Ayrıntıları yazın: sorun nedir, nasıl başladı, ne denediniz",pdate:"Sorunun tarihi",pdatePH:"örn. 10 Kasım 2026",amount:"Etkilenen tutar ({cur}, varsa)",want:"Tam olarak ne istiyorsunuz? (zorunlu)",choose:"Seçin...",cdate:"İlk şikayetinizin tarihi",cdatePH:"örn. 1 Aralık 2026",cref:"Aldığınız şikayet numarası",prepare:"Şikayeti hazırla",ready:"Şikayetiniz hazır",review:"Metni kontrol edin, isterseniz düzenleyin, sonra kopyalayın.",copy:"Şikayeti kopyala",copied:"Kopyalandı ✓",wa:"WhatsApp ile gönder",submitTo:"{x} kurumuna başvurun",submitFirst:"{x} kurumuna gönderin",warnBack:"Cevap vermezlerse veya çözüm yoksa buraya dönün, \"Şikayet ettim ama çözülmedi\" seçeneğini seçin; bir sonraki kurum için şikayet hazırlayalım: {x}.",prep:"Yanınızda bulundurun",alertWant:"Önce şikayetten ne istediğinizi seçin",
+infoWarn:"Şikayeti ülkenin dilinde yazma özelliği burada henüz yok. Aşağıdaki resmi bağlantıları kullanın, başvuru formları orada.",enWarn:"",arNote:"Bu ülkenin ayrıntıları şimdilik Arapça gösteriliyor. Şikayet mektubu da Arapça yazılacak.",
+ok:"Doğrulandı",unsure:"Henüz emin değiliz",src:"Kaynak",
+f1:"<b>Datrix</b> tarafından Shakwa. Bağımsız bir site, hiçbir kamu kurumu veya şirketle bağlantısı yok.",f2:"Yazdığınız her şey telefonunuzda kalır, hiçbir yere gönderilmez.",f3:"Kurum numaraları ve bağlantıları <span id='checked'></span> tarihinde resmi sitelerden kontrol edildi, her birinin kaynağına bağlantı var. Numaralar değişebilir, yanlış bir numara bulursanız <a href='https://github.com/datrix-web/shakwa/issues' rel='noopener'>buradan bildirin</a>.",f4:"Bu hukuki danışmanlık değildir.",pages:"Ülke sayfaları (Arapça):",
+wants:["Para iadesi","Sorunun giderilmesi","Değişim veya iade","Tazminat","Faturamın veya bilgilerimin düzeltilmesi","Olayla ilgili inceleme"]}
+};
+</script>
 <script>// Datrix Shakwa data. Every channel carries a source URL. Nothing here is guessed.
 // verified: true = read on an official / government page. verified:false = shown with a warning.
 window.CHECKED = "٤ ديسمبر ٢٠٢٦";
@@ -242,83 +298,167 @@ window.DATA.IN={"name": "الهند", "currency": "روبية هندية", "lang
 window.DATA.CA={"name": "كندا", "currency": "دولار كندي", "lang": "en", "categories": [{"id": "product", "icon": "🛒", "name": "مشكلة مع شركة أو متجر", "entityLabel": "Shop or company name", "idLabel": "Order or invoice number", "idHint": "", "first": {"who": "الشركة اللي اشتريت منها", "how": "اشتكي للشركة الأول بالكتابة واحتفظ بنسخة.", "days": ""}, "reg": {"name": "Competition Bureau Canada + provincial consumer protection", "when": "لو الشركة رفضت أو ما حلتش المشكلة.", "rule": "مكتب المنافسة بيستقبل شكاوى الإعلانات المضللة والممارسات المخالفة لقوانينه بس. مشاكل الشراء العادية غالبًا بتتحل عن طريق جهة حماية المستهلك في مقاطعتك (صفحة Consumer Handbook تحت بتوضح).", "channels": [{"t": "web", "label": "Competition Bureau complaint form", "value": "competition-bureau.canada.ca", "href": "https://competition-bureau.canada.ca/en/contact-competition-bureau-canada/complaint-form", "src": "https://competition-bureau.canada.ca/en/contact-competition-bureau-canada/complaint-form", "v": true}, {"t": "web", "label": "Consumer Handbook: unfair or deceptive practices (provincial laws)", "value": "consumerhandbook.ca", "href": "https://www.consumerhandbook.ca/en/topics/consumer-protection/unfair-or-deceptive-business-practices/", "src": "https://www.consumerhandbook.ca/en/topics/consumer-protection/unfair-or-deceptive-business-practices/", "v": true}], "needs": ["Receipt or proof of purchase", "Photos of the problem", "Copies of your messages with the company"]}, "src": "https://competition-bureau.canada.ca/en/contact-competition-bureau-canada/complaint-form"}]};
 window.DATA.AU={"name": "أستراليا", "currency": "دولار أسترالي", "lang": "en", "categories": [{"id": "product", "icon": "🛒", "name": "مشكلة مع شركة أو متجر", "entityLabel": "Shop or company name", "idLabel": "Order or invoice number", "idHint": "", "first": {"who": "الشركة اللي اشتريت منها", "how": "اشتكي للشركة الأول بالكتابة واحتفظ بنسخة.", "days": ""}, "reg": {"name": "جهات حماية المستهلك في ولايتك (Australian Consumer Law)", "when": "لو الشركة رفضت أو ما حلتش المشكلة.", "rule": "كل ولاية أو إقليم ليها جهة حماية مستهلك بتقدم لها الشكوى. صفحة consumer.gov.au فيها رابط كل جهة. و ACCC بتستقبل البلاغات عن ممارسات الأعمال.", "channels": [{"t": "web", "label": "State and territory consumer protection agencies", "value": "consumer.gov.au", "href": "https://consumer.gov.au/consumers/consumer-protection-agencies", "src": "https://consumer.gov.au/consumers/consumer-protection-agencies", "v": true}, {"t": "web", "label": "ACCC: problem with a product or service", "value": "accc.gov.au", "href": "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought", "src": "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought", "v": true}, {"t": "web", "label": "ACCC: report an issue", "value": "accc.gov.au/about-us/contact-us-or-report-an-issue", "href": "https://www.accc.gov.au/about-us/contact-us-or-report-an-issue", "src": "https://www.accc.gov.au/about-us/contact-us-or-report-an-issue", "v": true}], "needs": ["Receipt or proof of purchase", "Photos of the problem", "Copies of your messages with the company"]}, "src": "https://consumer.gov.au/consumers/consumer-protection-agencies"}]};
 </script>
+<script>// Per-country text in other languages. Same facts, same sources, only the wording is translated.
+// Shape: LOC[country][lang] = {cats:{id:{name,who,how,reg,when,rule,labels:[...],needs:[...]}}}
+window.LOC={
+GB:{en:{cats:{
+ product:{name:"Something you bought",who:"The company you bought from",how:"Complain to the company first, in writing, and keep a copy.",when:"If the company refuses or doesn't fix it.",rule:"The Citizens Advice consumer service gives advice and help with consumer problems: faulty goods, energy, post."},
+ bank:{name:"Bank, insurance or finance",who:"The bank or company itself",how:"Complain to the company first, in writing, and keep the complaint reference.",when:"After you complain to the company and get its reply, or get no reply.",rule:"The service is free and looks at complaints about banks, insurance and finance."}}}},
+US:{en:{cats:{
+ bank:{name:"Bank, card or loan",who:"The company itself",how:"Complain to the company first, in writing, and keep a copy.",when:"If the company didn't fix it.",rule:"The CFPB sends your complaint to the company and waits for its reply."},
+ telecom:{name:"Mobile, internet or TV",who:"The company itself",how:"Complain to customer service and ask for a reference number.",when:"If the company didn't fix it.",rule:"The FCC takes complaints about bills, speeds, service and unwanted calls."}}}},
+IN:{en:{cats:{product:{name:"Problem with a company or shop",who:"The company you bought from",how:"Complain to the company first, in writing, and keep a copy.",when:"If the company refuses or doesn't fix it.",rule:"The National Consumer Helpline takes consumer complaints and follows them up."}}}},
+CA:{en:{cats:{product:{name:"Problem with a company or shop",who:"The company you bought from",how:"Complain to the company first, in writing, and keep a copy.",when:"If the company refuses or doesn't fix it.",rule:"The Competition Bureau only takes complaints about misleading advertising and breaches of the laws it enforces. Ordinary purchase disputes are usually handled by the consumer protection office of your province (the Consumer Handbook page below explains)."}}}},
+AU:{en:{cats:{product:{name:"Problem with a company or shop",who:"The company you bought from",how:"Complain to the company first, in writing, and keep a copy.",reg:"Consumer protection agencies in your state or territory (Australian Consumer Law)",when:"If the company refuses or doesn't fix it.",rule:"Each state and territory has a consumer protection agency that takes complaints. The consumer.gov.au page links to each one. The ACCC takes reports about business practices."}}}},
+FR:{
+ fr:{cats:{product:{name:"Problème avec une entreprise ou un magasin",who:"L'entreprise elle-même",reg:"SignalConso (service public pour les consommateurs)",when:"Si vous avez un problème avec une entreprise, un commerce ou un site.",rule:"Service public français pour signaler un problème avec une entreprise. Le site est en français. Selon le ministère de l'Économie, la DGCCRF ne règle pas les litiges contractuels individuels ; un médiateur de la consommation gratuit existe pour cela.",labels:["Site SignalConso","Saisir un médiateur de la consommation (gratuit)","DGCCRF : résoudre un litige de consommation"]}}},
+ en:{cats:{product:{name:"Problem with a company or shop",who:"The company itself",reg:"SignalConso (public service for consumers)",when:"If you have a problem with a company, shop or website.",rule:"French government service for reporting a problem with a business. The site is in French. According to the Ministry of Economy, the DGCCRF does not settle individual contract disputes; a free consumer mediator exists for that.",labels:["SignalConso website","Refer to a consumer mediator (free)","DGCCRF: resolve a consumer dispute"]}}}},
+DE:{
+ de:{cats:{product:{name:"Problem mit einem Unternehmen oder Produkt",who:"Das Unternehmen selbst",reg:"Verbraucherzentrale",when:"Wenn das Unternehmen ablehnt oder das Problem nicht löst.",rule:"Es gibt eine Beratungsstelle in jedem Bundesland. Öffnen Sie die Beratungsseite und wählen Sie Ihr Bundesland. Die Website ist auf Deutsch.",labels:["Beratungsseite (Bundesland wählen)","Beschwerdeformular zu einem Unternehmen oder Produkt"]},
+  telecom:{name:"Handy oder Internet",who:"Das Unternehmen selbst",reg:"Bundesnetzagentur - Schlichtungsstelle Telekommunikation",when:"Wenn der Anbieter das Problem nicht löst.",rule:"Die Schlichtungsstelle hilft, Streitigkeiten mit dem Telekommunikationsanbieter außergerichtlich zu lösen. Die Website ist auf Deutsch.",labels:["Seite der Schlichtungsstelle"]}}},
+ en:{cats:{product:{name:"Problem with a company or product",who:"The company itself",reg:"Verbraucherzentrale (consumer advice centres)",when:"If the company refuses or doesn't fix it.",rule:"There is an advice centre in each federal state. Open the advice page and choose your state. The site is in German.",labels:["Advice page (choose your state)","Complaint form about a company or product"]},
+  telecom:{name:"Mobile or internet",who:"The company itself",reg:"Bundesnetzagentur - Telecommunications arbitration board",when:"If the provider doesn't fix the problem.",rule:"The arbitration board helps settle disputes with a telecom provider out of court. The site is in German.",labels:["Arbitration board page"]}}}},
+ES:{
+ es:{cats:{bank:{name:"Banco",who:"La propia entidad",reg:"Banco de España - Portal del Cliente Bancario",when:"Después de presentar la reclamación al banco (requisito obligatorio según la página).",rule:"Primero debe reclamar al propio banco. El sitio está en español.",labels:["Teléfono","Teléfono (segundo)","Cómo presentar la reclamación"]},
+  product:{name:"Problema con una empresa o tienda",who:"La propia empresa",reg:"Organismos de consumo (portal del Ministerio de Consumo)",when:"Si la empresa se niega o no resuelve el problema.",rule:"La página muestra los organismos de consumo disponibles. El sitio está en español.",labels:["Organismos de consumo"]}}},
+ en:{cats:{bank:{name:"Bank",who:"The company itself",reg:"Banco de España - Bank Customer Portal",when:"After you complain to the bank (a required step according to the page).",rule:"You must first complain to the bank itself. The site is in Spanish.",labels:["Phone","Phone (second)","How to file the complaint"]},
+  product:{name:"Problem with a company or shop",who:"The company itself",reg:"Consumer bodies (Ministry of Consumer Affairs portal)",when:"If the company refuses or doesn't fix it.",rule:"The page lists the consumer bodies available. The site is in Spanish.",labels:["Consumer bodies"]}}}},
+IT:{
+ it:{cats:{telecom:{name:"Cellulare o internet",who:"L'azienda stessa",reg:"AGCOM - Autorità per le garanzie nelle comunicazioni (ConciliaWeb)",when:"Se l'operatore non risolve il problema.",rule:"L'Autorità si occupa delle controversie tra utenti e operatori di comunicazioni. Il sito è in italiano.",labels:["Contact center, numero verde da telefono fisso (lun-ven 10:00-14:00)","Da cellulare o dall'estero","Portale ConciliaWeb","Pagina AGCOM sulle controversie"]}}},
+ en:{cats:{telecom:{name:"Mobile or internet",who:"The company itself",reg:"AGCOM - Communications Authority (ConciliaWeb)",when:"If the operator doesn't fix the problem.",rule:"The Authority handles disputes between users and communications operators. The site is in Italian.",labels:["Contact center, toll-free from a landline (Mon-Fri 10am-2pm)","From a mobile or from abroad","ConciliaWeb portal","AGCOM page on disputes"]}}}},
+TR:{
+ tr:{cats:{product:{name:"Şirket veya mağaza ile sorun",who:"Şirketin kendisi",reg:"Ticaret Bakanlığı - ALO 175 ve tüketici hakem heyetleri",when:"Şirket sorunu çözmezse.",rule:"ALO 175 hattı sizi doğru kuruma yönlendirir. Ayrıca e-Devlet üzerinden başvurabileceğiniz tüketici hakem heyetleri vardır. Siteler Türkçedir.",labels:["ALO 175 (Bakanlık sayfası)","Tüketici hakem heyetine başvuru (e-Devlet)","Hakem heyetleri hakkında bilgi"]}}},
+ en:{cats:{product:{name:"Problem with a company or shop",who:"The company itself",reg:"Ministry of Trade - ALO 175 and consumer arbitration boards",when:"If the company doesn't fix the problem.",rule:"The ALO 175 line directs you to the right body. There are also consumer arbitration boards you can apply to through e-Devlet. The sites are in Turkish.",labels:["ALO 175 (Ministry page)","Apply to a consumer arbitration board (e-Devlet)","Information about the arbitration boards"]}}}}
+};
+// Generic category names, used for the tiles when a country has no full translation yet.
+window.CATNAMES={
+en:{bank:"Bank or card",telecom:"Mobile or internet",electricity:"Electricity",water:"Water or sewage",gas:"Natural gas",product:"Product or service I bought",online:"Online shopping or delivery",insurance:"Insurance or finance (non-bank)",food:"Food or restaurant (food safety)",gov:"Government service or other body"},
+fr:{bank:"Banque ou carte",telecom:"Mobile ou internet",electricity:"Électricité",water:"Eau ou assainissement",gas:"Gaz naturel",product:"Produit ou service acheté",online:"Achat en ligne ou livraison",insurance:"Assurance ou financement (hors banques)",food:"Alimentation ou restaurant (sécurité alimentaire)",gov:"Service public ou autre organisme"},
+de:{bank:"Bank oder Karte",telecom:"Handy oder Internet",electricity:"Strom",water:"Wasser oder Abwasser",gas:"Erdgas",product:"Gekauftes Produkt oder Dienstleistung",online:"Online-Einkauf oder Lieferung",insurance:"Versicherung oder Finanzierung (keine Bank)",food:"Essen oder Restaurant (Lebensmittelsicherheit)",gov:"Behördendienst oder andere Stelle"},
+es:{bank:"Banco o tarjeta",telecom:"Móvil o internet",electricity:"Electricidad",water:"Agua o saneamiento",gas:"Gas natural",product:"Producto o servicio comprado",online:"Compra en línea o entrega",insurance:"Seguros o financiación (no bancos)",food:"Comida o restaurante (seguridad alimentaria)",gov:"Servicio público u otro organismo"},
+it:{bank:"Banca o carta",telecom:"Cellulare o internet",electricity:"Elettricità",water:"Acqua o fognature",gas:"Gas naturale",product:"Prodotto o servizio acquistato",online:"Acquisto online o consegna",insurance:"Assicurazione o finanziamento (non banche)",food:"Cibo o ristorante (sicurezza alimentare)",gov:"Servizio pubblico o altro ente"},
+tr:{bank:"Banka veya kart",telecom:"Mobil veya internet",electricity:"Elektrik",water:"Su veya kanalizasyon",gas:"Doğal gaz",product:"Satın aldığım ürün veya hizmet",online:"Online alışveriş veya teslimat",insurance:"Sigorta veya finansman (banka dışı)",food:"Yemek veya restoran (gıda güvenliği)",gov:"Kamu hizmeti veya başka bir kurum"}};
+</script>
 <script>(function(){
 var $=function(id){return document.getElementById(id)};
 var CODES="AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW".split(" ");
-var dn=null;try{dn=new Intl.DisplayNames(["ar"],{type:"region"})}catch(e){}
-function cname(c){if(window.DATA[c])return window.DATA[c].name;try{return dn?dn.of(c)||c:c}catch(e){return c}}
-$("checked").textContent=window.CHECKED;
-var state={cc:"EG",cat:null,stage:"first"};
-var sel=$("country");
+var WANTS_EN=T.en.wants;
+var NATIVE={FR:"fr",DE:"de",ES:"es",IT:"it",TR:"tr"};
+function nativeLang(cc){var d=window.DATA[cc];if(!d)return null;if(d.lang==="en")return "en";if(d.lang==="none")return NATIVE[cc]||"en";return "ar"}
+function detect(){
+  var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"ar"]);
+  var l=String(langs[0]||"ar").toLowerCase().split("-"),reg=(l[1]||"").toUpperCase();
+  var lang=window.LANGS[l[0]]?l[0]:"en";
+  var cc=null;
+  if(reg&&window.DATA[reg])cc=reg;
+  else{var m={ar:"EG",en:"GB",fr:"FR",de:"DE",es:"ES",it:"IT",tr:"TR"};cc=m[lang]}
+  return {lang:lang,cc:cc};
+}
+var det=detect();
+var state={cc:det.cc,cat:null,stage:"first",lang:det.lang};
+function t(k,r){var s=(T[state.lang]&&T[state.lang][k]);if(s===undefined||s==="")s=T.en[k];if(s===undefined)s=T.ar[k]||"";if(r)for(var x in r)s=s.split("{"+x+"}").join(r[x]);return s}
+var dn=null;function mkdn(){dn=null;try{dn=new Intl.DisplayNames([state.lang],{type:"region"})}catch(e){}}
+function cname(c){if(window.DATA[c]&&state.lang==="ar")return window.DATA[c].name;try{if(dn){var n=dn.of(c);if(n&&n!==c)return n}}catch(e){}return window.DATA[c]?window.DATA[c].name:c}
+var sel=$("country"),lsel=$("lang");
+Object.keys(window.LANGS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=window.LANGS[k];lsel.appendChild(o)});
 var covered=Object.keys(window.DATA);
-function opt(c,label){var o=document.createElement("option");o.value=c;o.textContent=label;sel.appendChild(o)}
-var og1=document.createElement("optgroup");og1.label="مغطّاة";sel.appendChild(og1);
-covered.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=cname(c);og1.appendChild(o)});
-var rest=CODES.filter(function(c){return covered.indexOf(c)<0}).map(function(c){return [c,cname(c)]}).sort(function(a,b){return a[1].localeCompare(b[1],"ar")});
-var og2=document.createElement("optgroup");og2.label="لسه مش مغطّاة";sel.appendChild(og2);
-rest.forEach(function(r){var o=document.createElement("option");o.value=r[0];o.textContent=r[1];og2.appendChild(o)});
-sel.value="EG";
-sel.onchange=function(){state.cc=sel.value;state.cat=null;render()};
-
+function fillCountries(){
+  mkdn();var cur=state.cc;sel.innerHTML="";
+  var og1=document.createElement("optgroup");og1.label=t("covered");sel.appendChild(og1);
+  covered.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=cname(c);og1.appendChild(o)});
+  var rest=CODES.filter(function(c){return covered.indexOf(c)<0}).map(function(c){return [c,cname(c)]}).sort(function(a,b){return a[1].localeCompare(b[1],state.lang)});
+  var og2=document.createElement("optgroup");og2.label=t("notcov");sel.appendChild(og2);
+  rest.forEach(function(r){var o=document.createElement("option");o.value=r[0];o.textContent=r[1];og2.appendChild(o)});
+  sel.value=cur;
+}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
+// Localised view of a category: other-language text if we have it, else the original (Arabic).
+function loc(cc,c){
+  var L=window.LOC&&window.LOC[cc];var blk=null;
+  if(L&&state.lang!=="ar")blk=L[state.lang]||L.en||null;
+  var o=blk&&blk.cats&&blk.cats[c.id];
+  if(!o){var g=state.lang!=="ar"&&window.CATNAMES&&window.CATNAMES[state.lang]&&window.CATNAMES[state.lang][c.id];if(g){var m=JSON.parse(JSON.stringify(c));m.name=g;return {c:m,orig:true}}return {c:c,orig:true}}
+  var n=JSON.parse(JSON.stringify(c));
+  n.name=o.name||n.name;n.first.who=o.who||n.first.who;n.first.how=(o.how!==undefined)?o.how:n.first.how;
+  n.reg.name=o.reg||n.reg.name;n.reg.when=o.when||n.reg.when;n.reg.rule=o.rule||n.reg.rule;
+  if(o.labels)n.reg.channels.forEach(function(x,i){if(o.labels[i])x.label=o.labels[i]});
+  if(o.needs)n.reg.needs=o.needs;
+  return {c:n,orig:false};
+}
+function applyStatic(){
+  var h=document.documentElement;h.lang=state.lang;h.dir=state.lang==="ar"?"rtl":"ltr";
+  document.title=t("title");
+  $("h-sub").textContent=t("sub");
+  $("h-chips").innerHTML=t("chips").map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("l-country").textContent=t("country");$("l-lang").textContent=t("lang");
+  $("foot").innerHTML="<p>"+t("f1")+"</p><p>"+t("f2")+"</p><p>"+t("f3")+"</p><p>"+t("f4")+"</p>";
+  $("checked").textContent=window.CHECKED;
+  if($("cl-l"))$("cl-l").textContent=t("pages");
+  document.querySelectorAll("#cl a[data-cc]").forEach(function(a){a.textContent=cname(a.getAttribute("data-cc"))});
+  lsel.value=state.lang;
+}
+function setLang(l){state.lang=l;mkdn();fillCountries();applyStatic();render()}
+sel.onchange=function(){state.cc=sel.value;state.cat=null;var nl=nativeLang(state.cc);if(nl&&nl!==state.lang)state.lang=nl;mkdn();fillCountries();applyStatic();render()};
+lsel.onchange=function(){setLang(lsel.value)};
+
+function note(orig,cc){return (orig&&state.lang!=="ar"&&nativeLang(cc)==="ar")?'<div class="warn">'+esc(t("arNote"))+'</div>':''}
 function render(){
   $("s-form").hidden=true;$("s-result").hidden=true;
   var d=window.DATA[state.cc],box=$("s-cats");
+  $("country-note").textContent="";
   if(!d){
-    $("country-note").textContent="";
-    box.innerHTML='<h2>'+esc(cname(state.cc))+' لسه مش مغطّاة</h2><p>مش هنعرض أرقام أو جهات لبلد لسه ما اتأكدناش من جهاتها الرسمية. رقم غلط أسوأ من مفيش رقم.</p><p class="muted">بنضيف الدول واحدة واحدة، وكل رقم بيتراجع من موقع رسمي قبل ما ينزل.</p>';
+    box.innerHTML='<h2>'+esc(t("ncH",{x:cname(state.cc)}))+'</h2><p>'+esc(t("ncP1"))+'</p><p class="muted">'+esc(t("ncP2"))+'</p>';
     return;
   }
-  $("country-note").textContent="";
-  var h='<h2>مشكلتك في إيه؟</h2><div class="grid">';
-  d.categories.forEach(function(c){h+='<button class="cat" data-id="'+c.id+'"><span>'+c.icon+'</span>'+esc(c.name)+'</button>'});
-  box.innerHTML=h+'</div>';
+  var h='<h2>'+esc(t("problemQ"))+'</h2><div class="grid">';var anyOrig=false;
+  d.categories.forEach(function(c){var x=loc(state.cc,c);if(x.orig)anyOrig=true;h+='<button class="cat" data-id="'+c.id+'"><span>'+c.icon+'</span>'+esc(x.c.name)+'</button>'});
+  box.innerHTML=h+'</div>'+note(anyOrig,state.cc);
   box.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){state.cat=b.getAttribute("data-id");state.stage="first";showForm()}});
 }
-
-function curCat(){return window.DATA[state.cc].categories.filter(function(c){return c.id===state.cat})[0]}
-
-function showInfo(c,f){
-  var h='<button class="back" id="bk">← رجوع</button><h2>'+c.icon+' '+esc(c.name)+'</h2>';
-  h+='<div class="warn">كتابة الشكوى بلغة البلد لسه مش متاحة هنا. استخدم الروابط الرسمية تحت، وفيها نماذج التقديم.</div>';
+function rawCat(){return window.DATA[state.cc].categories.filter(function(c){return c.id===state.cat})[0]}
+function curCat(){return loc(state.cc,rawCat())}
+function back(){return state.lang==="ar"?"← ":"← "}
+function showInfo(x,f){
+  var c=x.c;
+  var h='<button class="back" id="bk">'+esc(t("back"))+'</button><h2>'+c.icon+' '+esc(c.name)+'</h2>';
+  h+='<div class="warn">'+esc(t("infoWarn"))+'</div>'+note(x.orig,state.cc);
   h+='<h3>'+esc(c.reg.name)+'</h3><p>'+esc(c.reg.when)+'</p><p class="muted">'+esc(c.reg.rule)+'</p>';
-  c.reg.channels.forEach(function(x){h+=chan(x)});
+  c.reg.channels.forEach(function(y){h+=chan(y)});
   f.innerHTML=h;f.hidden=false;f.scrollIntoView({behavior:"smooth"});
   $("bk").onclick=function(){f.hidden=true;window.scrollTo(0,0)};
 }
 function showForm(){
-  var c=curCat(),f=$("s-form");
-  if(window.DATA[state.cc].lang==="none"){showInfo(c,f);return}$("s-result").hidden=true;f.hidden=false;
-  var h='<button class="back" id="bk">← رجوع</button><h2>'+c.icon+' '+esc(c.name)+'</h2>';
-  h+='<div class="step"><i>١</i><div><b>الأول: '+esc(c.first.who)+'</b><br>'+esc(c.first.how)+'</div></div>';
-  h+='<div class="step"><i>٢</i><div><b>بعدين: '+esc(c.reg.name)+'</b><br>'+esc(c.reg.when)+'</div></div>';
-  h+='<h3>إنت دلوقتي فين؟</h3><div class="stage"><label><input type="radio" name="stage" value="first" checked>لسه هشتكي أول مرة</label><label><input type="radio" name="stage" value="reg">اشتكيت ومحدش حل</label></div>';
-  h+='<label>اسمك (اختياري)<input id="f-name" autocomplete="name"></label>';
-  h+='<label>رقم موبايلك للتواصل (اختياري)<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label>';
+  var x=curCat(),c=x.c,f=$("s-form"),d=window.DATA[state.cc];
+  if(d.lang==="none"){showInfo(x,f);return}$("s-result").hidden=true;f.hidden=false;
+  var wants=t("wants");
+  var h='<button class="back" id="bk">'+esc(t("back"))+'</button><h2>'+c.icon+' '+esc(c.name)+'</h2>'+note(x.orig,state.cc);
+  h+='<div class="step"><i>1</i><div><b>'+esc(t("first"))+' '+esc(c.first.who)+'</b><br>'+esc(c.first.how)+'</div></div>';
+  h+='<div class="step"><i>2</i><div><b>'+esc(t("then"))+' '+esc(c.reg.name)+'</b><br>'+esc(c.reg.when)+'</div></div>';
+  h+='<h3>'+esc(t("whereNow"))+'</h3><div class="stage"><label><input type="radio" name="stage" value="first" checked>'+esc(t("st1"))+'</label><label><input type="radio" name="stage" value="reg">'+esc(t("st2"))+'</label></div>';
+  h+='<label>'+esc(t("yourName"))+'<input id="f-name" autocomplete="name"></label>';
+  h+='<label>'+esc(t("yourPhone"))+'<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label>';
   h+='<label>'+esc(c.entityLabel)+'<input id="f-entity"></label>';
   h+='<label>'+esc(c.idLabel)+'<input id="f-id"></label>';
   if(c.idHint)h+='<p class="muted">'+esc(c.idHint)+'</p>';
-  h+='<label>حصل إيه بالظبط؟<textarea id="f-what" placeholder="اكتب بالتفصيل: إيه المشكلة، وإزاي بدأت، وإيه اللي حاولت تعمله"></textarea></label>';
-  h+='<label>تاريخ المشكلة<input id="f-date" placeholder="مثال: ١٠ نوفمبر ٢٠٢٦"></label>';
-  h+='<label>المبلغ المتأثر بـ'+window.DATA[state.cc].currency+' (لو فيه)<input id="f-amount" inputmode="decimal" dir="ltr"></label>';
-  h+='<label>عايز إيه بالظبط؟ (لازم تختار)<select id="f-want"><option value="">اختار...</option>'+WANTS.map(function(w,i){return '<option value="'+i+'">'+w[0]+'</option>'}).join('')+'</select></label>';
-  if(window.DATA[state.cc].lang==="en")h+='<p class="warn">الجهات في '+esc(window.DATA[state.cc].name)+' بتتعامل بالإنجليزي. الخطاب هيتولد بالإنجليزي، فاكتب خانة "حصل إيه" وباقي التفاصيل بالإنجليزي كمان.</p>';
-  h+='<div id="regbox" hidden><label>تاريخ شكواك الأولى<input id="f-cdate" placeholder="مثال: ١ ديسمبر ٢٠٢٦"></label><label>رقم الشكوى اللي خدته<input id="f-cref" dir="ltr"></label></div>';
-  h+='<button class="btn" id="go">جهّز الشكوى</button>';
+  h+='<label>'+esc(t("what"))+'<textarea id="f-what" placeholder="'+esc(t("whatPH"))+'"></textarea></label>';
+  h+='<label>'+esc(t("pdate"))+'<input id="f-date" placeholder="'+esc(t("pdatePH"))+'"></label>';
+  h+='<label>'+esc(t("amount",{cur:d.currency}))+'<input id="f-amount" inputmode="decimal" dir="ltr"></label>';
+  h+='<label>'+esc(t("want"))+'<select id="f-want"><option value="">'+esc(t("choose"))+'</option>'+wants.map(function(w,i){return '<option value="'+i+'">'+esc(w)+'</option>'}).join('')+'</select></label>';
+  if(d.lang==="en")h+='<p class="warn">'+esc(t("enWarn",{x:cname(state.cc)}))+'</p>';
+  h+='<div id="regbox" hidden><label>'+esc(t("cdate"))+'<input id="f-cdate" placeholder="'+esc(t("cdatePH"))+'"></label><label>'+esc(t("cref"))+'<input id="f-cref" dir="ltr"></label></div>';
+  h+='<button class="btn" id="go">'+esc(t("prepare"))+'</button>';
   f.innerHTML=h;
   f.scrollIntoView({behavior:"smooth"});
   $("bk").onclick=function(){f.hidden=true;$("s-result").hidden=true;window.scrollTo(0,0)};
   f.querySelectorAll('input[name=stage]').forEach(function(r){r.onchange=function(){state.stage=r.value;$("regbox").hidden=(r.value!=="reg")}});
   $("go").onclick=generate;
 }
-
-var WANTS=[['رد المبلغ','a refund'],['إصلاح المشكلة','the problem to be fixed'],['استبدال أو استرجاع','a replacement or a return'],['تعويض','compensation'],['تصحيح الفاتورة أو البيانات','my bill or details to be corrected'],['تحقيق ومحاسبة المسؤول','an investigation into what happened']];
 function v(id){var e=$(id);return e?e.value.trim():""}
 
 function letter(c){
   var name=v("f-name"),phone=v("f-phone"),ent=v("f-entity"),id=v("f-id"),what=v("f-what"),date=v("f-date"),amt=v("f-amount"),wantI=v("f-want"),cd=v("f-cdate"),cr=v("f-cref");
-  var en=window.DATA[state.cc].lang==="en";var want=wantI===""?"":WANTS[+wantI][en?1:0];
+  var en=window.DATA[state.cc].lang==="en";var want=wantI===""?"":(en?WANTS_EN[+wantI]:T.ar.wants[+wantI]);
   if(en)return enLetter(c,{name:name,phone:phone,ent:ent,id:id,what:what,date:date,amt:amt,want:want,cd:cd,cr:cr});
   var L=[];
   if(state.stage==="reg"){
@@ -375,35 +515,34 @@ function chan(ch){
   var ic={phone:"📞",web:"🌐",whatsapp:"💬",email:"✉️",address:"📍"}[ch.t]||"";
   var val=ch.href?'<a class="v" href="'+esc(ch.href)+'" rel="noopener"'+(ch.t==="web"?' target="_blank"':'')+'>'+esc(ch.value)+'</a>':'<div class="v">'+esc(ch.value)+'</div>';
   if(ch.t==="address")val='<div class="v" style="direction:rtl;font-size:17px">'+esc(ch.value)+'</div>';
-  return '<div class="ch"><div class="l">'+ic+' '+esc(ch.label)+'</div>'+val+'<div class="s">'+(ch.v?'<span class="badge">متأكد منه</span>':'<span class="badge no">لسه مش متأكد</span>')+' <a href="'+esc(ch.src)+'" target="_blank" rel="noopener">المصدر</a></div></div>';
+  return '<div class="ch"><div class="l">'+ic+' '+esc(ch.label)+'</div>'+val+'<div class="s">'+(ch.v?'<span class="badge">'+esc(t("ok"))+'</span>':'<span class="badge no">'+esc(t("unsure"))+'</span>')+' <a href="'+esc(ch.src)+'" target="_blank" rel="noopener">'+esc(t("src"))+'</a></div></div>';
 }
 
 function generate(){
-  var c=curCat(),r=$("s-result");
-  if(v("f-want")===""){alert("اختار الأول عايز إيه بالظبط من الشكوى");$("f-want").focus();return}
+  var x=curCat(),c=x.c,r=$("s-result");
+  if(v("f-want")===""){alert(t("alertWant"));$("f-want").focus();return}
   var txt=letter(c);
-  var h='<div class="card"><h2>شكوتك جاهزة</h2><p class="muted">راجع الكلام وعدّل لو عايز، وبعدين انسخها.</p><pre id="letter"></pre><button class="btn" id="cp">نسخ الشكوى</button><a class="btn alt" id="wa" target="_blank" rel="noopener">بعتها على واتساب</a></div>';
-  var channels,title;
+  var h='<div class="card"><h2>'+esc(t("ready"))+'</h2><p class="muted">'+esc(t("review"))+'</p><pre id="letter" dir="auto"></pre><button class="btn" id="cp">'+esc(t("copy"))+'</button><a class="btn alt" id="wa" target="_blank" rel="noopener">'+esc(t("wa"))+'</a></div>';
   if(state.stage==="reg"){
-    channels=c.reg.channels;title="قدّم الشكوى لـ"+c.reg.name;
-    h+='<div class="card"><h2>'+esc(title)+'</h2><p>'+esc(c.reg.rule)+'</p>';
-    channels.forEach(function(x){h+=chan(x)});
-    h+='<h3>جهّز معاك</h3><ul>'+c.reg.needs.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")+'</ul></div>';
+    h+='<div class="card"><h2>'+esc(t("submitTo",{x:c.reg.name}))+'</h2><p>'+esc(c.reg.rule)+'</p>';
+    c.reg.channels.forEach(function(y){h+=chan(y)});
+    h+='<h3>'+esc(t("prep"))+'</h3><ul>'+c.reg.needs.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")+'</ul></div>';
   }else{
-    h+='<div class="card"><h2>قدّمها لـ'+esc(c.first.who)+'</h2><p>'+esc(c.first.how)+'</p>';
+    h+='<div class="card"><h2>'+esc(t("submitFirst",{x:c.first.who}))+'</h2><p>'+esc(c.first.how)+'</p>';
     if(c.hot)h+=chan({t:"phone",label:c.hot.label,value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
-    h+='<div class="warn">لو الجهة مردتش أو مفيش حل، ارجع هنا واختار "اشتكيت ومحدش حل" وهنجهزلك شكوى للجهة الأعلى: '+esc(c.reg.name)+'.</div></div>';
+    h+='<div class="warn">'+esc(t("warnBack",{x:c.reg.name}))+'</div></div>';
   }
   r.innerHTML=h;r.hidden=false;
   $("letter").textContent=txt;
-  $("cp").onclick=function(){var b=$("cp");function ok(){b.textContent="اتنسخت ✓";setTimeout(function(){b.textContent="نسخ الشكوى"},2000)}
+  $("cp").onclick=function(){var b=$("cp");function ok(){b.textContent=t("copied");setTimeout(function(){b.textContent=t("copy")},2000)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb()})}else fb();
-    function fb(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}};
+    function fb(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(ta)}};
   $("wa").href="https://wa.me/?text="+encodeURIComponent(txt);
   r.scrollIntoView({behavior:"smooth"});
 }
-render();
+mkdn();fillCountries();sel.value=state.cc;applyStatic();render();
 })();
 </script>
+
 </body>
 </html>
