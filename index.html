@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شكواك - تعرف تشتكي لمين وتكتب الشكوى</title>
+<meta name="description" content="اختار مشكلتك، وهنقولك الجهة الرسمية اللي تشتكي لها وأرقامها، ونجهزلك نص الشكوى. بيانات كل جهة متأكد منها من مصدر رسمي.">
+<style>*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:#f4f6f8;color:#1b2430;line-height:1.7;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.top{background:#0f3d3e;color:#fff;padding:18px 0 16px}
+.top h1{margin:0;font-size:28px}
+.sub{margin:2px 0 0;opacity:.9;font-size:16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+select,input,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #c9d2db;border-radius:10px;background:#fff;color:inherit;margin-top:4px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;margin-top:12px;font-weight:600}
+.muted{color:#5b6775;font-size:15px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cat{border:1.5px solid #d5dde5;background:#fff;border-radius:12px;padding:14px 8px;font:inherit;font-weight:600;cursor:pointer;text-align:center;color:inherit;min-height:84px}
+.cat span{display:block;font-size:26px}
+.cat:active,.cat.on{border-color:#0f7a74;background:#e8f6f4}
+.btn{display:block;width:100%;background:#0f7a74;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;margin-top:14px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.alt{background:#fff;color:#0f7a74;border:1.5px solid #0f7a74}
+.stage{display:flex;gap:8px;margin-top:6px}
+.stage label{flex:1;margin:0;border:1.5px solid #c9d2db;border-radius:10px;padding:10px;font-weight:500;cursor:pointer}
+.stage input{width:auto;margin:0 0 0 6px}
+h2{font-size:21px;margin:0 0 6px}
+h3{font-size:18px;margin:14px 0 4px}
+.ch{border-top:1px solid #e6ebf0;padding:10px 0}
+.ch:first-of-type{border-top:0}
+.ch .l{font-size:15px;color:#5b6775}
+.ch .v{font-size:20px;font-weight:700;direction:ltr;text-align:right;word-break:break-all}
+.ch a.v{color:#0f7a74;display:block}
+.ch .s{font-size:13px}
+.warn{background:#fff6e0;border:1px solid #f0cf85;border-radius:10px;padding:8px 10px;font-size:15px;margin-top:6px}
+.badge{display:inline-block;background:#e0f3e8;color:#17663a;border-radius:20px;padding:1px 10px;font-size:13px;font-weight:600}
+.badge.no{background:#fff0d0;color:#8a5a00}
+pre#letter{white-space:pre-wrap;word-wrap:break-word;background:#fafbfc;border:1.5px dashed #b9c4cf;border-radius:10px;padding:12px;font:inherit;font-size:16px;margin:8px 0}
+ul{padding-right:20px;margin:6px 0}
+.foot{font-size:14px;color:#5b6775;padding-bottom:30px}
+.foot a{color:#0f7a74}
+.step{display:flex;gap:10px;margin:8px 0}
+.step i{flex:none;width:28px;height:28px;border-radius:50%;background:#0f7a74;color:#fff;font-style:normal;text-align:center;line-height:28px;font-weight:700}
+.back{background:none;border:0;color:#0f7a74;font:inherit;font-weight:600;padding:0;cursor:pointer}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>شكواك</h1>
+    <p class="sub">اعرف تشتكي لمين، وانسخ شكوى جاهزة من كلامك</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="s-country">
+    <label for="country"><b>الدولة</b></label>
+    <select id="country"></select>
+    <p class="muted" id="country-note"></p>
+  </section>
+
+  <section id="s-cats" class="card"></section>
+
+  <section id="s-form" class="card" hidden></section>
+  <section id="s-result" hidden></section>
+</main>
+<footer class="wrap foot">
+  <p>شكواك من <b>Datrix</b>. موقع مستقل، مش تابع لأي جهة حكومية أو شركة.</p>
+  <p>كل البيانات اللي بتكتبها بتفضل على موبايلك ومبتتبعتش لأي مكان.</p>
+  <p>أرقام وروابط الجهات اتراجعت من مواقع رسمية بتاريخ <span id="checked"></span>، وبجانب كل واحدة رابط مصدرها. الأرقام ممكن تتغير، فلو لقيت رقم غلط <a href="https://github.com/datrix-web/shakwa/issues" rel="noopener">بلّغنا من هنا</a>.</p>
+  <p>ده مش استشارة قانونية.</p>
+</footer>
+<script>// Datrix Shakwa data. Every channel carries a source URL. Nothing here is guessed.
+// verified: true = read on an official / government page. verified:false = shown with a warning.
+window.CHECKED = "٤ ديسمبر ٢٠٢٦";
+window.DATA = {
+EG: {
+  name: "مصر",
+  categories: [
+    { id:"bank", icon:"🏦", name:"بنك أو بطاقة", entityLabel:"اسم البنك", idLabel:"رقم الحساب أو العملية (آخر ٤ أرقام بس)", idHint:"متكتبش رقم الكارت كامل ولا الرقم السري أبدًا",
+      first:{ who:"البنك نفسه", how:"قدّم الشكوى للبنك من فرع، أو مركز الاتصال، أو موقعه. البنك لازم يديك رقم مرجعي للشكوى خلال يومي عمل.", days:"١٥ يوم عمل" },
+      reg:{ name:"البنك المركزي المصري - حماية حقوق العملاء", when:"لو البنك مردش خلال ١٥ يوم عمل، أو الرد ما عجبكش وكتبت للبنك إنك رافضه.",
+        rule:"البنك المركزي مش بيقبل الشكوى من غير الرقم المرجعي بتاع الشكوى اللي قدمتها للبنك.",
+        channels:[
+          {t:"phone", label:"الخط الساخن", value:"16777", href:"tel:16777", src:"https://www.cbe.org.eg/ar/contact-us", v:true},
+          {t:"web", label:"نموذج تقديم الشكوى", value:"cbe.org.eg/ar/consumer-protection/submit-a-complaint", href:"https://www.cbe.org.eg/ar/consumer-protection/submit-a-complaint", src:"https://www.cbe.org.eg/ar/consumer-protection/submit-a-complaint", v:true}
+        ],
+        needs:["الرقم المرجعي للشكوى عند البنك","صورة من رد البنك لو فيه","أي مستند يثبت المشكلة (ملفات pdf أو صور، لحد ١٠ ميجا)"] },
+      src:"https://www.cbe.org.eg/ar/consumer-protection/submit-a-complaint" },
+
+    { id:"telecom", icon:"📱", name:"موبايل أو إنترنت", entityLabel:"اسم الشركة (فودافون، أورنج، اتصالات، وي...)", idLabel:"رقم الخط أو رقم الخدمة", idHint:"",
+      first:{ who:"شركة الاتصالات نفسها", how:"اتصل بخدمة العملاء بتاعتها أو اقصد فرعها، واطلب رقم الشكوى. رقم خدمة العملاء مكتوب على فاتورتك وعلى موقع الشركة.", days:"٧ أيام" },
+      reg:{ name:"الجهاز القومي لتنظيم الاتصالات", when:"لو الشركة مرجعتش بحل أو الفاتورة لسه غلط.",
+        rule:"الجهاز بيستقبل شكاوى الإنترنت والتغطية والفواتير وتأخر الأعطال. بيفضّل تكون اشتكيت للشركة الأول.",
+        channels:[
+          {t:"phone", label:"الرقم المختصر", value:"155", href:"tel:155", src:"https://mcit.gov.eg/Ar/Media_Center/Latest_News/News/63315", v:true},
+          {t:"web", label:"موقع الشكاوى (مذكور في خبر صحفي، مفتحناهوش من موقع الجهاز، اتأكد قبل ما تدخل بيانات)", value:"complaints.tra.gov.eg", href:"https://complaints.tra.gov.eg", src:"https://www.egyin.com/article/159725/6-%D8%B7%D8%B1%D9%82-%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B4%D9%83%D9%88%D9%89-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%B2-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A-%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85", v:false}
+        ],
+        needs:["رقم الشكوى عند الشركة","رقم الخط","صورة الفاتورة لو الشكوى عن مبلغ"] },
+      src:"https://mcit.gov.eg/Ar/Media_Center/Latest_News/News/63315" },
+
+    { id:"electricity", icon:"💡", name:"كهرباء", entityLabel:"شركة الكهرباء (مثال: شركة توزيع كهرباء البحيرة)", idLabel:"رقم العداد أو رقم الاشتراك", idHint:"",
+      first:{ who:"شركة توزيع الكهرباء اللي تابع لها عدادك", how:"قدّم الشكوى لشركة التوزيع، أو اتصل بالخط الساخن ١٢١ (٢٤ ساعة) واحتفظ برقم الشكوى.", days:"٧ أيام" },
+      reg:{ name:"جهاز تنظيم مرفق الكهرباء وحماية المستهلك", when:"لو شركة الكهرباء مش بتحل المشكلة.",
+        rule:"الجهاز بيطلب صورة من الشكوى اللي قدمتها للشركة، وصورة طلب تركيب العداد، وصور إيصالات السداد.",
+        channels:[
+          {t:"email", label:"إيميل الشكاوى", value:"complaints@egyptera.org", href:"mailto:complaints@egyptera.org", src:"https://egyptera.org/ar/ComplaintsProc.aspx", v:true},
+          {t:"phone", label:"تليفون الشكاوى", value:"23421476 (داخلي 154)", href:null, src:"https://egyptera.org/ar/ComplaintsProc.aspx", v:true},
+          {t:"phone", label:"تليفون الجهاز", value:"02-23421475", href:"tel:0223421475", src:"http://egyptera.org/ar/about.aspx", v:true},
+          {t:"web", label:"موقع الجهاز", value:"www.egyptera.org", href:"https://www.egyptera.org", src:"https://egyptera.org/ar/ComplaintsProc.aspx", v:true},
+          {t:"address", label:"العنوان", value:"١ شارع ماهر أباظة، خلف نادي السكة الحديد، مدينة نصر، القاهرة", href:null, src:"https://egyptera.org/ar/ComplaintsProc.aspx", v:true}
+        ],
+        needs:["صورة من الشكوى المقدمة لشركة الكهرباء","صورة طلب تركيب العداد","صور إيصالات السداد"] },
+      hot:{ label:"الخط الساخن للشركة القابضة لكهرباء مصر (٢٤ ساعة)", value:"121", href:"tel:121", src:"https://eservices.eehc.gov.eg/faq" },
+      src:"https://egyptera.org/ar/ComplaintsProc.aspx" },
+
+    { id:"water", icon:"🚰", name:"مياه أو صرف صحي", entityLabel:"شركة المياه (مثال: شركة مياه الشرب بالبحيرة)", idLabel:"رقم الاشتراك أو العداد", idHint:"",
+      first:{ who:"شركة مياه الشرب والصرف الصحي في محافظتك", how:"اتصل بـ ١٢٥ لشكاوى المياه، أو ١٧٥ لشكاوى الصرف الصحي في القاهرة والإسكندرية (باقي المحافظات الصرف على ١٢٥). المدن الجديدة تتبع جهاز المدينة على ١٥١٠٠. خد رقم الشكوى.", days:"٧ أيام" },
+      reg:{ name:"جهاز تنظيم مياه الشرب والصرف الصحي وحماية المستهلك", when:"لو الشركة مردتش أو المشكلة لسه موجودة.",
+        rule:"لازم تبقى قدمت للشركة الأول وعندك رقم الشكوى.",
+        channels:[
+          {t:"web", label:"بوابة تقديم الشكوى", value:"shakwa.ewra.gov.eg", href:"https://shakwa.ewra.gov.eg/complaint-submit", src:"https://shakwa.ewra.gov.eg/complaint-submit", v:true},
+          {t:"web", label:"موقع الجهاز", value:"www.ewra.gov.eg", href:"https://www.ewra.gov.eg", src:"https://shakwa.ewra.gov.eg/complaint-submit", v:true}
+        ],
+        needs:["رقم الشكوى عند شركة المياه","بيانات الاشتراك"] },
+      hot:{ label:"خط شكاوى المياه (كل المحافظات)", value:"125", href:"tel:125", src:"https://www.hcww.com.eg/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%a3%d9%83%d8%ab%d8%b1-%d8%b4%d9%8a%d9%88%d8%b9%d8%a7" },
+      src:"https://shakwa.ewra.gov.eg/complaint-submit" },
+
+    { id:"gas", icon:"🔥", name:"غاز طبيعي", entityLabel:"شركة الغاز", idLabel:"رقم العداد أو العميل", idHint:"لو فيه ريحة غاز دلوقتي: اخرج من المكان واتصل بـ 129 فورًا",
+      first:{ who:"شركة الغاز اللي بتوزع في منطقتك", how:"الطوارئ والبلاغات على رقم ١٢٩ (٢٤ ساعة حسب موقع تاون جاس). للشكاوى العادية: فرع الشركة.", days:"٧ أيام" },
+      reg:{ name:"منظومة الشكاوى الحكومية الموحدة (مجلس الوزراء)", when:"لو الشركة مرجعتش بحل.",
+        rule:"المنظومة بتوصّل الشكوى للجهة المختصة. مفيش عندنا مصدر رسمي لجهة رقابية أخرى للغاز، فمش هنخمن.",
+        channels:[
+          {t:"phone", label:"الخط الساخن", value:"16528", href:"tel:16528", src:"https://apa.gov.eg/ar/page/alex-3/work-sechma/alex-4/alex-2/", v:true},
+          {t:"web", label:"البوابة الإلكترونية", value:"www.shakwa.eg", href:"https://www.shakwa.eg", src:"http://www.sharkia.gov.eg/portal_services/complaints_dis.aspx?ID=3", v:true}
+        ], needs:["رقم الشكوى عند شركة الغاز","بيانات العداد"] },
+      hot:{ label:"طوارئ الغاز (تاون جاس)", value:"129", href:"tel:129", src:"https://towngas.com.eg/services/maintenance-and-emergency/" },
+      src:"https://towngas.com.eg/services/maintenance-and-emergency/" },
+
+    { id:"product", icon:"🛒", name:"منتج أو خدمة اشتريتها", entityLabel:"اسم المحل أو الشركة", idLabel:"رقم الفاتورة", idHint:"",
+      first:{ who:"المحل أو الشركة اللي اشتريت منها", how:"روح مكان الشراء وفهّمهم المشكلة واطلب استبدال أو استرجاع. خد إثبات إنك اشتكيت. لو معرفتش تحلها، روح أقرب جمعية لحماية المستهلك.", days:"٧ أيام" },
+      reg:{ name:"جهاز حماية المستهلك", when:"لو المحل رفض أو ماردش.",
+        rule:"الجهاز مش بيستقبل شكوى إلا بإحدى الطرق دي. ابعت صورة فاتورة الشراء مع الشكوى. تنبيه: صفحة الجهاز بتقول إن الخط الساخن مربوط بالقاهرة والجيزة والقليوبية، ولو أنت برا دول استخدم الواتساب أو الموقع.",
+        channels:[
+          {t:"phone", label:"الخط الساخن", value:"19588", href:"tel:19588", src:"https://cpa.gov.eg/ar-eg/%D8%A7%D9%84%D8%B4%D9%83%D8%A7%D9%88%D9%89", v:true},
+          {t:"whatsapp", label:"واتساب الشكاوى", value:"01577779999", href:"https://wa.me/201577779999", src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true},
+          {t:"whatsapp", label:"واتساب لإرسال صورة الفاتورة والمستندات", value:"01281661882", href:"https://wa.me/201281661882", src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true},
+          {t:"web", label:"موقع الجهاز (الشكوى الإلكترونية)", value:"cpa.gov.eg", href:"https://cpa.gov.eg/ar-eg/", src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true},
+          {t:"phone", label:"فاكس", value:"0233055753", href:null, src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true},
+          {t:"address", label:"العنوان", value:"٩٦ شارع أحمد عرابي، المهندسين، الجيزة", href:null, src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true}
+        ], needs:["صورة فاتورة الشراء","صور المنتج أو العيب","بيانات المحل"] },
+      src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89" },
+
+    { id:"online", icon:"📦", name:"تسوق أونلاين أو توصيل", entityLabel:"اسم المتجر أو الموقع أو شركة الشحن", idLabel:"رقم الأوردر", idHint:"",
+      first:{ who:"المتجر أو شركة التوصيل", how:"اتصل بالمتجر أو ابعتله على صفحته واطلب إلغاء أو استرجاع أو استبدال. احفظ صور المحادثة ورقم الأوردر.", days:"٧ أيام" },
+      reg:{ name:"جهاز حماية المستهلك", when:"لو المتجر رفض أو بطّل يرد.",
+        rule:"ابعت للجهاز صورة الفاتورة أو تأكيد الأوردر وصور المحادثة مع المتجر.",
+        channels:[
+          {t:"phone", label:"الخط الساخن", value:"19588", href:"tel:19588", src:"https://cpa.gov.eg/ar-eg/%D8%A7%D9%84%D8%B4%D9%83%D8%A7%D9%88%D9%89", v:true},
+          {t:"whatsapp", label:"واتساب الشكاوى", value:"01577779999", href:"https://wa.me/201577779999", src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true},
+          {t:"web", label:"موقع الجهاز", value:"cpa.gov.eg", href:"https://cpa.gov.eg/ar-eg/", src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89", v:true}
+        ], needs:["رقم الأوردر وصورة التأكيد","صور المحادثة مع المتجر","إثبات الدفع"] },
+      src:"https://cpa.gov.eg/ar-eg/%D9%83%D9%8A%D9%81-%D8%AA%D8%AA%D9%82%D8%AF%D9%85-%D8%A8%D8%B4%D9%83%D9%88%D9%89" },
+
+    { id:"insurance", icon:"🛡️", name:"تأمين أو تمويل (غير البنوك)", entityLabel:"اسم شركة التأمين أو التمويل", idLabel:"رقم الوثيقة أو العقد", idHint:"",
+      first:{ who:"الشركة نفسها", how:"قدّم الشكوى للشركة كتابيًا واحتفظ بصورة منها.", days:"١٥ يوم" },
+      reg:{ name:"الهيئة العامة للرقابة المالية", when:"لو الشركة رفضت أو ماردتش.",
+        rule:"الهيئة بتستقبل شكاوى التأمين والتمويل العقاري والتأجير التمويلي والتمويل الاستهلاكي والمتناهي الصغر وأسواق المال. مش بتختص بالبنوك.",
+        channels:[
+          {t:"web", label:"صفحة تقديم الشكوى", value:"fra.gov.eg/complains", href:"https://fra.gov.eg/complains/", src:"https://fra.gov.eg/complains/", v:true},
+          {t:"address", label:"العنوان (للتقديم باليد)", value:"القرية الذكية، مبنى B136، الحي المالي، كيلو ٢٨ طريق مصر إسكندرية الصحراوي، الجيزة", href:null, src:"https://fra.gov.eg/complains/", v:true}
+        ], needs:["الاسم والصفة والعنوان والرقم القومي ورقم التليفون والإيميل","صورة البطاقة أو الباسبور","مستندات تثبت الشكوى"] },
+      src:"https://fra.gov.eg/complains/" },
+
+    { id:"food", icon:"🍽️", name:"أكل أو مطعم (سلامة غذاء)", entityLabel:"اسم المطعم أو المحل ومكانه", idLabel:"تاريخ ومكان الشراء", idHint:"",
+      first:{ who:"صاحب المحل", how:"لو المشكلة جودة أو سعر، كلّم المسؤول في المحل. لو المشكلة تسمم أو أكل فاسد أو نظافة، بلّغ الهيئة مباشرة.", days:"" },
+      reg:{ name:"الهيئة القومية لسلامة الغذاء", when:"أي مخالفة تمس سلامة الغذاء أو الصحة العامة.",
+        rule:"الهيئة بتطلب من المواطنين الإبلاغ عن مخالفات سلامة الغذاء عبر قنواتها الرسمية.",
+        channels:[
+          {t:"phone", label:"الخط الساخن", value:"19565", href:"tel:19565", src:"https://nfsa.gov.eg/ar-eg/LatestNews/Details/5629", v:true}
+        ], needs:["اسم ومكان المنشأة","صور أو فيديو لو متاح","تاريخ الواقعة"] },
+      src:"https://nfsa.gov.eg/ar-eg/LatestNews/Details/5629" },
+
+    { id:"gov", icon:"🏛️", name:"خدمة حكومية أو أي جهة تانية", entityLabel:"اسم الجهة أو الإدارة أو المصلحة", idLabel:"رقم الطلب أو الملف", idHint:"",
+      first:{ who:"الجهة نفسها (مدير الإدارة أو المصلحة)", how:"قدّم طلب أو شكوى مكتوبة واطلب إيصال استلام برقم أو ختم.", days:"١٥ يوم" },
+      reg:{ name:"منظومة الشكاوى الحكومية الموحدة (مجلس الوزراء)", when:"لو الجهة اتأخرت أو اتجاهلتك، أو لو مش عارف الجهة المختصة.",
+        rule:"المنظومة بتستقبل شكاوى الجهات الحكومية وبتوجهها للجهة المسؤولة.",
+        channels:[
+          {t:"phone", label:"الخط الساخن (من أي أرضي أو موبايل)", value:"16528", href:"tel:16528", src:"https://apa.gov.eg/ar/page/alex-3/work-sechma/alex-4/alex-2/", v:true},
+          {t:"web", label:"البوابة الإلكترونية", value:"www.shakwa.eg", href:"https://www.shakwa.eg", src:"http://www.sharkia.gov.eg/portal_services/complaints_dis.aspx?ID=3", v:true}
+        ], needs:["اسم الجهة وتاريخ تقديم الطلب","صورة الطلب أو الإيصال","الرقم القومي"] },
+      src:"https://apa.gov.eg/ar/page/alex-3/work-sechma/alex-4/alex-2/" }
+  ]
+}
+};
+</script>
+<script>(function(){
+var $=function(id){return document.getElementById(id)};
+var CODES="AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW".split(" ");
+var dn=null;try{dn=new Intl.DisplayNames(["ar"],{type:"region"})}catch(e){}
+function cname(c){if(window.DATA[c])return window.DATA[c].name;try{return dn?dn.of(c)||c:c}catch(e){return c}}
+$("checked").textContent=window.CHECKED;
+var state={cc:"EG",cat:null,stage:"first"};
+var sel=$("country");
+var covered=Object.keys(window.DATA);
+function opt(c,label){var o=document.createElement("option");o.value=c;o.textContent=label;sel.appendChild(o)}
+var og1=document.createElement("optgroup");og1.label="مغطّاة";sel.appendChild(og1);
+covered.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=cname(c);og1.appendChild(o)});
+var rest=CODES.filter(function(c){return covered.indexOf(c)<0}).map(function(c){return [c,cname(c)]}).sort(function(a,b){return a[1].localeCompare(b[1],"ar")});
+var og2=document.createElement("optgroup");og2.label="لسه مش مغطّاة";sel.appendChild(og2);
+rest.forEach(function(r){var o=document.createElement("option");o.value=r[0];o.textContent=r[1];og2.appendChild(o)});
+sel.value="EG";
+sel.onchange=function(){state.cc=sel.value;state.cat=null;render()};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function render(){
+  $("s-form").hidden=true;$("s-result").hidden=true;
+  var d=window.DATA[state.cc],box=$("s-cats");
+  if(!d){
+    $("country-note").textContent="";
+    box.innerHTML='<h2>'+esc(cname(state.cc))+' لسه مش مغطّاة</h2><p>مش هنعرض أرقام أو جهات لبلد لسه ما اتأكدناش من جهاتها الرسمية. رقم غلط أسوأ من مفيش رقم.</p><p class="muted">بنضيف الدول واحدة واحدة، وكل رقم بيتراجع من موقع رسمي قبل ما ينزل.</p>';
+    return;
+  }
+  $("country-note").textContent="";
+  var h='<h2>مشكلتك في إيه؟</h2><div class="grid">';
+  d.categories.forEach(function(c){h+='<button class="cat" data-id="'+c.id+'"><span>'+c.icon+'</span>'+esc(c.name)+'</button>'});
+  box.innerHTML=h+'</div>';
+  box.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){state.cat=b.getAttribute("data-id");state.stage="first";showForm()}});
+}
+
+function curCat(){return window.DATA[state.cc].categories.filter(function(c){return c.id===state.cat})[0]}
+
+function showForm(){
+  var c=curCat(),f=$("s-form");$("s-result").hidden=true;f.hidden=false;
+  var h='<button class="back" id="bk">← رجوع</button><h2>'+c.icon+' '+esc(c.name)+'</h2>';
+  h+='<div class="step"><i>١</i><div><b>الأول: '+esc(c.first.who)+'</b><br>'+esc(c.first.how)+'</div></div>';
+  h+='<div class="step"><i>٢</i><div><b>بعدين: '+esc(c.reg.name)+'</b><br>'+esc(c.reg.when)+'</div></div>';
+  h+='<h3>إنت دلوقتي فين؟</h3><div class="stage"><label><input type="radio" name="stage" value="first" checked>لسه هشتكي أول مرة</label><label><input type="radio" name="stage" value="reg">اشتكيت ومحدش حل</label></div>';
+  h+='<label>اسمك (اختياري)<input id="f-name" autocomplete="name"></label>';
+  h+='<label>رقم موبايلك للتواصل (اختياري)<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label>';
+  h+='<label>'+esc(c.entityLabel)+'<input id="f-entity"></label>';
+  h+='<label>'+esc(c.idLabel)+'<input id="f-id"></label>';
+  if(c.idHint)h+='<p class="muted">'+esc(c.idHint)+'</p>';
+  h+='<label>حصل إيه بالظبط؟<textarea id="f-what" placeholder="اكتب بالتفصيل: إيه المشكلة، وإزاي بدأت، وإيه اللي حاولت تعمله"></textarea></label>';
+  h+='<label>تاريخ المشكلة<input id="f-date" placeholder="مثال: ١٠ نوفمبر ٢٠٢٦"></label>';
+  h+='<label>المبلغ المتأثر بالجنيه (لو فيه)<input id="f-amount" inputmode="decimal" dir="ltr"></label>';
+  h+='<label>عايز إيه بالظبط؟<select id="f-want"><option>رد المبلغ</option><option>إصلاح المشكلة</option><option>استبدال أو استرجاع</option><option>تعويض</option><option>تصحيح الفاتورة أو البيانات</option><option>تحقيق ومحاسبة المسؤول</option></select></label>';
+  h+='<div id="regbox" hidden><label>تاريخ شكواك الأولى<input id="f-cdate" placeholder="مثال: ١ ديسمبر ٢٠٢٦"></label><label>رقم الشكوى اللي خدته<input id="f-cref" dir="ltr"></label></div>';
+  h+='<button class="btn" id="go">جهّز الشكوى</button>';
+  f.innerHTML=h;
+  f.scrollIntoView({behavior:"smooth"});
+  $("bk").onclick=function(){f.hidden=true;$("s-result").hidden=true;window.scrollTo(0,0)};
+  f.querySelectorAll('input[name=stage]').forEach(function(r){r.onchange=function(){state.stage=r.value;$("regbox").hidden=(r.value!=="reg")}});
+  $("go").onclick=generate;
+}
+
+function v(id){var e=$(id);return e?e.value.trim():""}
+
+function letter(c){
+  var name=v("f-name"),phone=v("f-phone"),ent=v("f-entity"),id=v("f-id"),what=v("f-what"),date=v("f-date"),amt=v("f-amount"),want=v("f-want"),cd=v("f-cdate"),cr=v("f-cref");
+  var L=[];
+  if(state.stage==="reg"){
+    L.push("السادة / "+c.reg.name+"، تحية طيبة وبعد،");
+    L.push("");
+    L.push("أنا "+(name||"مقدم الشكوى")+"، وأتقدم لسيادتكم بشكوى ضد "+(ent||"[اسم الجهة]")+".");
+    L.push("كنت قدمت شكوى للجهة نفسها"+(cd?" بتاريخ "+cd:"")+(cr?" وأخذت رقم "+cr:"")+"، ولم يتم حل المشكلة أو الرد عليّ.");
+  }else{
+    L.push("السيد المحترم / مدير خدمة العملاء، "+(ent||"[اسم الجهة]")+"، تحية طيبة وبعد،");
+    L.push("");
+    L.push("أنا "+(name||"مقدم الشكوى")+"، وأتقدم بهذه الشكوى بخصوص: "+c.name+".");
+  }
+  L.push("");
+  L.push("ما حدث:");
+  L.push(what||"[اكتب هنا ما حدث]");
+  if(date)L.push("تاريخ المشكلة: "+date);
+  if(id)L.push(c.idLabel.replace(/\s*\(.*\)/,"")+": "+id);
+  if(amt)L.push("المبلغ المتأثر: "+amt+" جنيه مصري");
+  L.push("");
+  L.push("المطلوب: "+want+".");
+  if(state.stage==="reg"){
+    L.push("أرجو التدخل ومتابعة الشكوى مع الجهة المشكو في حقها، وإفادتي بالنتيجة.");
+  }else{
+    L.push("أرجو الرد عليّ كتابيًا وإعطائي رقم الشكوى"+(c.first.days?"، وحل المشكلة خلال "+c.first.days:"")+".");
+  }
+  var at=c.reg.needs&&state.stage==="reg"?c.reg.needs:["صورة من المستندات التي تثبت المشكلة"];
+  L.push("");
+  L.push("المرفقات: "+at.join("، ")+".");
+  L.push("");
+  L.push("بيانات التواصل: "+(phone||"[رقم الموبايل]"));
+  L.push("الاسم: "+(name||"[الاسم]"));
+  return L.join("\n");
+}
+
+function chan(ch){
+  var ic={phone:"📞",web:"🌐",whatsapp:"💬",email:"✉️",address:"📍"}[ch.t]||"";
+  var val=ch.href?'<a class="v" href="'+esc(ch.href)+'" rel="noopener"'+(ch.t==="web"?' target="_blank"':'')+'>'+esc(ch.value)+'</a>':'<div class="v">'+esc(ch.value)+'</div>';
+  if(ch.t==="address")val='<div class="v" style="direction:rtl;font-size:17px">'+esc(ch.value)+'</div>';
+  return '<div class="ch"><div class="l">'+ic+' '+esc(ch.label)+'</div>'+val+'<div class="s">'+(ch.v?'<span class="badge">متأكد منه</span>':'<span class="badge no">لسه مش متأكد</span>')+' <a href="'+esc(ch.src)+'" target="_blank" rel="noopener">المصدر</a></div></div>';
+}
+
+function generate(){
+  var c=curCat(),r=$("s-result");
+  var txt=letter(c);
+  var h='<div class="card"><h2>شكوتك جاهزة</h2><p class="muted">راجع الكلام وعدّل لو عايز، وبعدين انسخها.</p><pre id="letter"></pre><button class="btn" id="cp">نسخ الشكوى</button><a class="btn alt" id="wa" target="_blank" rel="noopener">بعتها على واتساب</a></div>';
+  var channels,title;
+  if(state.stage==="reg"){
+    channels=c.reg.channels;title="قدّم الشكوى لـ"+c.reg.name;
+    h+='<div class="card"><h2>'+esc(title)+'</h2><p>'+esc(c.reg.rule)+'</p>';
+    channels.forEach(function(x){h+=chan(x)});
+    h+='<h3>جهّز معاك</h3><ul>'+c.reg.needs.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")+'</ul></div>';
+  }else{
+    h+='<div class="card"><h2>قدّمها لـ'+esc(c.first.who)+'</h2><p>'+esc(c.first.how)+'</p>';
+    if(c.hot)h+=chan({t:"phone",label:c.hot.label,value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
+    h+='<div class="warn">لو الجهة مردتش أو مفيش حل، ارجع هنا واختار "اشتكيت ومحدش حل" وهنجهزلك شكوى للجهة الأعلى: '+esc(c.reg.name)+'.</div></div>';
+  }
+  r.innerHTML=h;r.hidden=false;
+  $("letter").textContent=txt;
+  $("cp").onclick=function(){var b=$("cp");function ok(){b.textContent="اتنسخت ✓";setTimeout(function(){b.textContent="نسخ الشكوى"},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb()})}else fb();
+    function fb(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}};
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(txt);
+  r.scrollIntoView({behavior:"smooth"});
+}
+render();
+})();
+</script>
+</body>
+</html>
