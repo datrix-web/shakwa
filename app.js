@@ -53,7 +53,7 @@ function applyStatic(){
   $("h-chips").innerHTML=t("chips").map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
   $("l-country").textContent=t("country");$("l-lang").textContent=t("lang");
   $("foot").innerHTML="<p>"+t("f1")+"</p><p>"+t("f2")+"</p><p>"+t("f3")+"</p><p>"+t("f4")+"</p>";
-  $("checked").textContent=window.CHECKED;
+  $("checked").textContent=state.lang==="ar"?window.CHECKED:(window.CHECKED_EN||window.CHECKED);
   if($("cl-l"))$("cl-l").textContent=t("pages");
   document.querySelectorAll("#cl a[data-cc]").forEach(function(a){a.textContent=cname(a.getAttribute("data-cc"))});
   lsel.value=state.lang;
