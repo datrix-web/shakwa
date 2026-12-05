@@ -15,6 +15,7 @@ function detect(){
 }
 var det=detect();
 var state={cc:det.cc,cat:null,stage:"first",lang:det.lang};
+function lbl(s){if(state.lang==="ar")return s;var m=window.LBL;return (m&&m[s])||s}
 function t(k,r){var s=(T[state.lang]&&T[state.lang][k]);if(s===undefined||s==="")s=T.en[k];if(s===undefined)s=T.ar[k]||"";if(r)for(var x in r)s=s.split("{"+x+"}").join(r[x]);return s}
 var dn=null;function mkdn(){dn=null;try{dn=new Intl.DisplayNames([state.lang],{type:"region"})}catch(e){}}
 function cname(c){if(window.DATA[c]&&state.lang==="ar")return window.DATA[c].name;try{if(dn){var n=dn.of(c);if(n&&n!==c)return n}}catch(e){}return window.DATA[c]?window.DATA[c].name:c}
@@ -174,7 +175,7 @@ function chan(ch){
   var ic={phone:"📞",web:"🌐",whatsapp:"💬",email:"✉️",address:"📍"}[ch.t]||"";
   var val=ch.href?'<a class="v" href="'+esc(ch.href)+'" rel="noopener"'+(ch.t==="web"?' target="_blank"':'')+'>'+esc(ch.value)+'</a>':'<div class="v">'+esc(ch.value)+'</div>';
   if(ch.t==="address")val='<div class="v" style="direction:rtl;font-size:17px">'+esc(ch.value)+'</div>';
-  return '<div class="ch"><div class="l">'+ic+' '+esc(ch.label)+'</div>'+val+'<div class="s">'+(ch.v?'<span class="badge">'+esc(t("ok"))+'</span>':'<span class="badge no">'+esc(t("unsure"))+'</span>')+' <a href="'+esc(ch.src)+'" target="_blank" rel="noopener">'+esc(t("src"))+'</a></div></div>';
+  return '<div class="ch"><div class="l">'+ic+' '+esc(lbl(ch.label))+'</div>'+val+'<div class="s">'+(ch.v?'<span class="badge">'+esc(t("ok"))+'</span>':'<span class="badge no">'+esc(t("unsure"))+'</span>')+' <a href="'+esc(ch.src)+'" target="_blank" rel="noopener">'+esc(t("src"))+'</a></div></div>';
 }
 
 function generate(){
@@ -188,7 +189,7 @@ function generate(){
     h+='<h3>'+esc(t("prep"))+'</h3><ul>'+c.reg.needs.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")+'</ul></div>';
   }else{
     h+='<div class="card"><h2>'+esc(t("submitFirst",{x:c.first.who}))+'</h2><p>'+esc(c.first.how)+'</p>';
-    if(c.hot)h+=chan({t:"phone",label:c.hot.label,value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
+    if(c.hot)h+=chan({t:"phone",label:lbl(c.hot.label),value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
     h+='<div class="warn">'+esc(t("warnBack",{x:c.reg.name}))+'</div></div>';
   }
   r.innerHTML=h;r.hidden=false;
