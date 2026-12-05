@@ -174,7 +174,7 @@ function enLetter(c,f){
 function chan(ch){
   var ic={phone:"📞",web:"🌐",whatsapp:"💬",email:"✉️",address:"📍"}[ch.t]||"";
   var val=ch.href?'<a class="v" href="'+esc(ch.href)+'" rel="noopener"'+(ch.t==="web"?' target="_blank"':'')+'>'+esc(ch.value)+'</a>':'<div class="v">'+esc(ch.value)+'</div>';
-  if(ch.t==="address")val='<div class="v" style="direction:rtl;font-size:17px">'+esc(ch.value)+'</div>';
+  if(ch.t==="address")val='<div class="v" style="direction:'+(/[\u0600-\u06FF]/.test(ch.value)?"rtl":"ltr")+';font-size:17px">'+esc(ch.value)+'</div>';
   return '<div class="ch"><div class="l">'+ic+' '+esc(lbl(ch.label))+'</div>'+val+'<div class="s">'+(ch.v?'<span class="badge">'+esc(t("ok"))+'</span>':'<span class="badge no">'+esc(t("unsure"))+'</span>')+' <a href="'+esc(ch.src)+'" target="_blank" rel="noopener">'+esc(t("src"))+'</a></div></div>';
 }
 
