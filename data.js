@@ -1,6 +1,7 @@
 // Datrix Shakwa data. Every channel carries a source URL. Nothing here is guessed.
 // verified: true = read on an official / government page. verified:false = shown with a warning.
 window.CHECKED = "٥ ديسمبر ٢٠٢٦";
+window.CHECKED_EN = "5 December 2026";
 window.DATA = {
 EG: {
   name: "مصر", currency:"جنيه مصري",
