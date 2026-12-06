@@ -98,12 +98,12 @@ function showForm(){
   h+='<h3>'+esc(t("whereNow"))+'</h3><div class="stage"><label><input type="radio" name="stage" value="first" checked>'+esc(t("st1"))+'</label><label><input type="radio" name="stage" value="reg">'+esc(t("st2"))+'</label></div>';
   h+='<label>'+esc(t("yourName"))+'<input id="f-name" autocomplete="name"></label>';
   h+='<label>'+esc(t("yourPhone"))+'<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label>';
-  h+='<label>'+esc(c.entityLabel)+'<input id="f-entity"></label>';
-  h+='<label>'+esc(c.idLabel)+'<input id="f-id"></label>';
+  h+='<label>'+esc(lbl(c.entityLabel))+'<input id="f-entity"></label>';
+  h+='<label>'+esc(lbl(c.idLabel))+'<input id="f-id"></label>';
   if(c.idHint)h+='<p class="muted">'+esc(c.idHint)+'</p>';
   h+='<label>'+esc(t("what"))+'<textarea id="f-what" placeholder="'+esc(t("whatPH"))+'"></textarea></label>';
   h+='<label>'+esc(t("pdate"))+'<input id="f-date" placeholder="'+esc(t("pdatePH"))+'"></label>';
-  h+='<label>'+esc(t("amount",{cur:d.currency}))+'<input id="f-amount" inputmode="decimal" dir="ltr"></label>';
+  h+='<label>'+esc(t("amount",{cur:lbl(d.currency)}))+'<input id="f-amount" inputmode="decimal" dir="ltr"></label>';
   h+='<label>'+esc(t("want"))+'<select id="f-want"><option value="">'+esc(t("choose"))+'</option>'+wants.map(function(w,i){return '<option value="'+i+'">'+esc(w)+'</option>'}).join('')+'</select></label>';
   if(d.lang==="en")h+='<p class="warn">'+esc(t("enWarn",{x:cname(state.cc)}))+'</p>';
   h+='<div id="regbox" hidden><label>'+esc(t("cdate"))+'<input id="f-cdate" placeholder="'+esc(t("cdatePH"))+'"></label><label>'+esc(t("cref"))+'<input id="f-cref" dir="ltr"></label></div>';
@@ -135,8 +135,8 @@ function letter(c){
   L.push("ما حدث:");
   L.push(what||"[اكتب هنا ما حدث]");
   if(date)L.push("تاريخ المشكلة: "+date);
-  if(id)L.push(c.idLabel.replace(/\s*\(.*\)/,"")+": "+id);
-  if(amt)L.push("المبلغ المتأثر: "+amt+" "+window.DATA[state.cc].currency);
+  if(id)L.push(lbl(c.idLabel).replace(/\s*\(.*\)/,"")+": "+id);
+  if(amt)L.push("المبلغ المتأثر: "+amt+" "+lbl(window.DATA[state.cc].currency));
   L.push("");
   L.push("المطلوب: "+want+".");
   if(state.stage==="reg"){
@@ -155,7 +155,7 @@ function letter(c){
 
 
 function enLetter(c,f){
-  var cur=window.DATA[state.cc].currency,L=[];
+  var cur=lbl(window.DATA[state.cc].currency),L=[];
   var reg=state.stage==="reg";
   L.push("To: "+(reg?c.reg.name:(f.ent||"[Company name]")));
   L.push("");L.push("Subject: Complaint"+(f.ent&&reg?" about "+f.ent:""));L.push("");
