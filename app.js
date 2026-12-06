@@ -100,7 +100,7 @@ function showForm(){
   h+='<label>'+esc(t("yourPhone"))+'<input id="f-phone" inputmode="tel" dir="ltr" autocomplete="tel"></label>';
   h+='<label>'+esc(lbl(c.entityLabel))+'<input id="f-entity"></label>';
   h+='<label>'+esc(lbl(c.idLabel))+'<input id="f-id"></label>';
-  if(c.idHint)h+='<p class="muted">'+esc(c.idHint)+'</p>';
+  if(c.idHint)h+='<p class="muted">'+esc(lbl(c.idHint))+'</p>';
   h+='<label>'+esc(t("what"))+'<textarea id="f-what" placeholder="'+esc(t("whatPH"))+'"></textarea></label>';
   h+='<label>'+esc(t("pdate"))+'<input id="f-date" placeholder="'+esc(t("pdatePH"))+'"></label>';
   h+='<label>'+esc(t("amount",{cur:lbl(d.currency)}))+'<input id="f-amount" inputmode="decimal" dir="ltr"></label>';
