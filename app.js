@@ -118,7 +118,7 @@ function v(id){var e=$(id);return e?e.value.trim():""}
 
 function letter(c){
   var name=v("f-name"),phone=v("f-phone"),ent=v("f-entity"),id=v("f-id"),what=v("f-what"),date=v("f-date"),amt=v("f-amount"),wantI=v("f-want"),cd=v("f-cdate"),cr=v("f-cref");
-  var en=window.DATA[state.cc].lang==="en";var want=wantI===""?"":(en?WANTS_EN[+wantI]:T.ar.wants[+wantI]);
+  var en=window.DATA[state.cc].lang==="en"||state.lang==="en";var want=wantI===""?"":(en?WANTS_EN[+wantI]:T.ar.wants[+wantI]);
   if(en)return enLetter(c,{name:name,phone:phone,ent:ent,id:id,what:what,date:date,amt:amt,want:want,cd:cd,cr:cr});
   var L=[];
   if(state.stage==="reg"){
@@ -160,7 +160,7 @@ function enLetter(c,f){
   L.push("To: "+(reg?c.reg.name:(f.ent||"[Company name]")));
   L.push("");L.push("Subject: Complaint"+(f.ent&&reg?" about "+f.ent:""));L.push("");
   L.push("Dear Sir or Madam,");L.push("");
-  L.push("My name is "+(f.name||"[your name]")+". I am writing to complain"+(reg&&f.ent?" about "+f.ent:"")+".");
+  L.push("My name is "+(f.name||"[your name]")+". I am writing to complain about "+((reg&&f.ent)?f.ent:c.name)+".");
   if(reg)L.push("I first complained to them"+(f.cd?" on "+f.cd:"")+(f.cr?" (reference "+f.cr+")":"")+" and the problem has not been resolved.");
   L.push("");L.push("What happened:");L.push(f.what||"[describe what happened]");
   if(f.date)L.push("Date: "+f.date);
