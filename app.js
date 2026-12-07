@@ -42,6 +42,7 @@ function loc(cc,c){
   var n=JSON.parse(JSON.stringify(c));
   n.name=o.name||n.name;n.first.who=o.who||n.first.who;n.first.how=(o.how!==undefined)?o.how:n.first.how;
   n.reg.name=o.reg||n.reg.name;n.reg.when=o.when||n.reg.when;n.reg.rule=o.rule||n.reg.rule;
+  if(o.note)n.reg.note=o.note;
   if(o.labels)n.reg.channels.forEach(function(x,i){if(o.labels[i])x.label=o.labels[i]});
   if(o.needs)n.reg.needs=o.needs;
   return {c:n,orig:false};
@@ -179,6 +180,7 @@ function chan(ch){
 }
 
 function generate(){
+  var sr=document.querySelector('input[name=stage]:checked');if(sr)state.stage=sr.value;
   var x=curCat(),c=x.c,r=$("s-result");
   if(v("f-want")===""){alert(t("alertWant"));$("f-want").focus();return}
   var txt=letter(c);
@@ -190,6 +192,7 @@ function generate(){
   }else{
     h+='<div class="card"><h2>'+esc(t("submitFirst",{x:c.first.who}))+'</h2><p>'+esc(c.first.how)+'</p>';
     if(c.hot)h+=chan({t:"phone",label:lbl(c.hot.label),value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
+    if(c.reg.note)h+='<div class="warn">'+esc(lbl(c.reg.note))+'</div>';
     h+='<div class="warn">'+esc(t("warnBack",{x:c.reg.name}))+'</div></div>';
   }
   r.innerHTML=h;r.hidden=false;
