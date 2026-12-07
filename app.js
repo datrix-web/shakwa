@@ -125,12 +125,12 @@ function letter(c){
   if(state.stage==="reg"){
     L.push("السادة / "+c.reg.name+"، تحية طيبة وبعد،");
     L.push("");
-    L.push("أنا "+(name||"مقدم الشكوى")+"، وأتقدم لسيادتكم بشكوى ضد "+(ent||"[اسم الجهة]")+".");
+    L.push((name?"أنا "+name+"، و":"")+"أتقدم لسيادتكم بشكوى ضد "+(ent||"الشركة المشكو في حقها")+".");
     L.push("كنت قدمت شكوى للجهة نفسها"+(cd?" بتاريخ "+cd:"")+(cr?" وأخذت رقم "+cr:"")+"، ولم يتم حل المشكلة أو الرد عليّ.");
   }else{
-    L.push("السيد المحترم / مدير خدمة العملاء، "+(ent||"[اسم الجهة]")+"، تحية طيبة وبعد،");
+    L.push("السيد المحترم / مدير خدمة العملاء"+(ent?"، "+ent:"")+"، تحية طيبة وبعد،");
     L.push("");
-    L.push("أنا "+(name||"مقدم الشكوى")+"، وأتقدم بهذه الشكوى بخصوص: "+c.name+".");
+    L.push((name?"أنا "+name+"، و":"")+"أتقدم لسيادتكم بهذه الشكوى.");
   }
   L.push("");
   L.push("ما حدث:");
@@ -149,8 +149,8 @@ function letter(c){
   L.push("");
   L.push("المرفقات: "+at.join("، ")+".");
   L.push("");
-  L.push("بيانات التواصل: "+(phone||"[رقم الموبايل]"));
-  L.push("الاسم: "+(name||"[الاسم]"));
+  if(phone)L.push("بيانات التواصل: "+phone);
+  if(name)L.push("الاسم: "+name);
   return L.join("\n");
 }
 
@@ -158,10 +158,10 @@ function letter(c){
 function enLetter(c,f){
   var cur=lbl(window.DATA[state.cc].currency),L=[];
   var reg=state.stage==="reg";
-  L.push("To: "+(reg?c.reg.name:(f.ent||"[Company name]")));
+  L.push("To: "+(reg?c.reg.name:(f.ent||"The customer service manager")));
   L.push("");L.push("Subject: Complaint"+(f.ent&&reg?" about "+f.ent:""));L.push("");
   L.push("Dear Sir or Madam,");L.push("");
-  var about=f.ent||null;L.push("My name is "+(f.name||"[your name]")+". I am writing to complain "+(about?("about "+about):"about the problem described below")+".");
+  var about=f.ent||null;L.push((f.name?("My name is "+f.name+". "):"")+"I am writing to complain "+(about?("about "+about):"about the problem described below")+".");
   if(reg)L.push("I first complained to them"+(f.cd?" on "+f.cd:"")+(f.cr?" (reference "+f.cr+")":"")+" and the problem has not been resolved.");
   L.push("");L.push("What happened:");L.push(f.what||"[describe what happened]");
   if(f.date)L.push("Date: "+f.date);
@@ -169,7 +169,7 @@ function enLetter(c,f){
   if(f.amt)L.push("Amount involved: "+f.amt+" "+cur);
   L.push("");L.push("What I want: "+(f.want||"[what you want]")+".");
   L.push("Please reply in writing"+(reg?" and tell me the outcome.":" and give me a complaint reference number."));
-  L.push("");L.push("Contact: "+(f.phone||"[phone]"));L.push("Name: "+(f.name||"[name]"));
+  var cl=[];if(f.phone)cl.push("Contact: "+f.phone);if(f.name)cl.push("Name: "+f.name);if(cl.length){L.push("");cl.forEach(function(x){L.push(x)})}
   return L.join("\n");
 }
 function chan(ch){
