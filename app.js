@@ -160,7 +160,7 @@ function enLetter(c,f){
   L.push("To: "+(reg?c.reg.name:(f.ent||"[Company name]")));
   L.push("");L.push("Subject: Complaint"+(f.ent&&reg?" about "+f.ent:""));L.push("");
   L.push("Dear Sir or Madam,");L.push("");
-  L.push("My name is "+(f.name||"[your name]")+". I am writing to complain about "+((reg&&f.ent)?f.ent:c.name)+".");
+  var about=f.ent||null;L.push("My name is "+(f.name||"[your name]")+". I am writing to complain "+(about?("about "+about):"about the problem described below")+".");
   if(reg)L.push("I first complained to them"+(f.cd?" on "+f.cd:"")+(f.cr?" (reference "+f.cr+")":"")+" and the problem has not been resolved.");
   L.push("");L.push("What happened:");L.push(f.what||"[describe what happened]");
   if(f.date)L.push("Date: "+f.date);
