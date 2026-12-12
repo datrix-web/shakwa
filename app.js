@@ -43,6 +43,7 @@ function loc(cc,c){
   n.name=o.name||n.name;n.first.who=o.who||n.first.who;n.first.how=(o.how!==undefined)?o.how:n.first.how;
   n.reg.name=o.reg||n.reg.name;n.reg.when=o.when||n.reg.when;n.reg.rule=o.rule||n.reg.rule;
   if(o.note)n.reg.note=o.note;
+  if(o.chNote)n.reg.chNote=o.chNote;
   if(o.labels)n.reg.channels.forEach(function(x,i){if(o.labels[i])x.label=o.labels[i]});
   if(o.needs)n.reg.needs=o.needs;
   return {c:n,orig:false};
@@ -86,6 +87,7 @@ function showInfo(x,f){
   h+='<div class="warn">'+esc(t("infoWarn"))+'</div>'+note(x.orig,state.cc);
   h+='<h3>'+esc(c.reg.name)+'</h3><p>'+esc(c.reg.when)+'</p><p class="muted">'+esc(c.reg.rule)+'</p>';
   c.reg.channels.forEach(function(y){h+=chan(y)});
+  if(c.reg.chNote)h+='<div class="warn">'+esc(lbl(c.reg.chNote))+'</div>';
   f.innerHTML=h;f.hidden=false;f.scrollIntoView({behavior:"smooth"});
   $("bk").onclick=function(){f.hidden=true;window.scrollTo(0,0)};
 }
@@ -188,7 +190,8 @@ function generate(){
   if(state.stage==="reg"){
     h+='<div class="card"><h2>'+esc(t("submitTo",{x:c.reg.name}))+'</h2><p>'+esc(c.reg.rule)+'</p>';
     c.reg.channels.forEach(function(y){h+=chan(y)});
-    h+='<h3>'+esc(t("prep"))+'</h3><ul>'+c.reg.needs.map(function(n){return '<li>'+esc(lbl(n))+'</li>'}).join("")+'</ul></div>';
+    if(c.reg.chNote)h+='<div class="warn">'+esc(lbl(c.reg.chNote))+'</div>';
+    h+='<h3>'+esc(t("prep"))+'</h3>'<ul>'+c.reg.needs.map(function(n){return '<li>'+esc(lbl(n))+'</li>'}).join("")+'</ul></div>';
   }else{
     h+='<div class="card"><h2>'+esc(t("submitFirst",{x:c.first.who}))+'</h2><p>'+esc(c.first.how)+'</p>';
     if(c.hot)h+=chan({t:"phone",label:lbl(c.hot.label),value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
