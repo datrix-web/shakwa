@@ -191,7 +191,7 @@ function generate(){
     h+='<div class="card"><h2>'+esc(t("submitTo",{x:c.reg.name}))+'</h2><p>'+esc(c.reg.rule)+'</p>';
     c.reg.channels.forEach(function(y){h+=chan(y)});
     if(c.reg.chNote)h+='<div class="warn">'+esc(lbl(c.reg.chNote))+'</div>';
-    h+='<h3>'+esc(t("prep"))+'</h3>'<ul>'+c.reg.needs.map(function(n){return '<li>'+esc(lbl(n))+'</li>'}).join("")+'</ul></div>';
+    h+='<h3>'+esc(t("prep"))+'</h3><ul>'+c.reg.needs.map(function(n){return '<li>'+esc(lbl(n))+'</li>'}).join("")+'</ul></div>';
   }else{
     h+='<div class="card"><h2>'+esc(t("submitFirst",{x:c.first.who}))+'</h2><p>'+esc(c.first.how)+'</p>';
     if(c.hot)h+=chan({t:"phone",label:lbl(c.hot.label),value:c.hot.value,href:c.hot.href,src:c.hot.src,v:true});
